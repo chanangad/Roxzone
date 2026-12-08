@@ -53,8 +53,7 @@
         <h1 class="featured__title">Share your <span class="ig-text">story</span></h1>
         <p class="page-copy">Nailed a race or hit a new PB? Tell us how ROXZONE helped, add a photo
           or two, and we'll feature the best stories on our Instagram,
-          <a href="https://www.instagram.com/roxzone.app" target="_blank" rel="noopener" style="color:var(--primary);">@roxzone.app</a>,
-          with a tag back to you.</p>
+          <a href="https://www.instagram.com/roxzone.app" target="_blank" rel="noopener" style="color:var(--primary);">@roxzone.app</a>.</p>
       </section>
 
       <section class="featured__form-wrap">
@@ -91,14 +90,16 @@
             <input id="ff-name" name="name" type="text" placeholder="Jane Athlete" autocomplete="name">
           </div>
 
+          <!-- The worker records this wording with every story (CONSENT_TEXT in
+               Roxzone_site worker/src/feature_model.js). Change both together,
+               and give the new wording a new CONSENT_VERSION. -->
           <label class="feature-consent">
             <input type="checkbox" name="consent" id="ff-consent" required>
-            <span>I'm happy for ROXZONE to post my story and photos on
-              Instagram @roxzone.app and on roxzone.app,
-              and tag me. The photos are mine or I have the right to share them, and everyone in them is happy
-              for them to be posted.</span>
+            <span>I give ROXZONE permission to publish my story and photos on roxzone.app and on
+              Instagram (@roxzone.app), and to tag me. The photos are mine to share, and anyone else
+              in them has agreed.</span>
           </label>
-          <p class="feature-privacy">How we keep and remove stories: <a href="../privacy/#featured">Privacy Policy</a>.</p>
+          <p class="feature-privacy">See the <a href="../privacy/#featured">Privacy Policy</a> for how stories are stored and removed.</p>
 
           <p class="featured__error" id="ff-error" role="alert" aria-live="polite"></p>
           <button type="submit" class="ig-button" id="ff-submit">Submit my story <span aria-hidden="true">&rarr;</span></button>
