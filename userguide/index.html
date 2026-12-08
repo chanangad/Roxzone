@@ -29,8 +29,21 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="../styles.css?v=84">
+  <link rel="stylesheet" href="../styles.css?v=85">
   <script src="../pixel.js?v=3" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "VideoObject",
+    "name": "How to use ROXZONE on your Garmin: the full HYROX guide",
+    "description": "ROXZONE is the complete HYROX tracker for your Garmin watch. This guide shows how to set it up for race day, how to use it in training, and what you get in My ROXZONE, the companion site on your phone.",
+    "thumbnailUrl": "https://i.ytimg.com/vi/XrjrfgiykXk/maxresdefault.jpg",
+    "uploadDate": "2026-12-08T09:28:52-08:00",
+    "duration": "PT16M20S",
+    "embedUrl": "https://www.youtube-nocookie.com/embed/XrjrfgiykXk",
+    "contentUrl": "https://www.youtube.com/watch?v=XrjrfgiykXk"
+  }
+  </script>
 </head>
 
 <body>
@@ -173,16 +186,18 @@
       <!-- ── Main Content ───────────────────────────── -->
       <div class="manual-content">
 
-        <figure class="manual-banner">
-          <picture>
-            <source type="image/webp" srcset="../assets/cover-720.webp?v=1 720w, ../assets/cover-1440.webp?v=1 1440w"
-                    sizes="(max-width: 900px) 100vw, 760px">
-            <img src="../assets/cover-720.jpg?v=1"
-                 srcset="../assets/cover-720.jpg?v=1 720w, ../assets/cover-1440.jpg?v=1 1440w"
-                 sizes="(max-width: 900px) 100vw, 760px"
-                 width="1440" height="720" loading="lazy" decoding="async"
-                 alt="A Garmin watch running ROXZONE on an athlete's wrist in a HYROX gym, showing Sled Push at 3:44, 0:56 ahead of the race plan">
-          </picture>
+        <!-- The full guide on video (our YouTube channel) in place of the cover
+             photo. Click-to-play: video.js swaps in the player. -->
+        <figure class="guide-video">
+          <button type="button" class="yt-lite" data-yt="XrjrfgiykXk" data-title="How to use ROXZONE on your Garmin: the full HYROX guide" aria-label="Play video: How to use ROXZONE on your Garmin: the full HYROX guide">
+            <img src="https://i.ytimg.com/vi/XrjrfgiykXk/maxresdefault.jpg" width="1280" height="720"
+                 fetchpriority="high" decoding="async" alt="">
+            <span class="yt-lite__play" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="16" height="16"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg>
+              <span class="yt-lite__label">Watch</span>
+              <span class="yt-lite__time notranslate" translate="no">16:20</span>
+            </span>
+          </button>
         </figure>
 
         <h1 class="panel__title" style="margin-bottom:0.4rem;">User Guide</h1>
@@ -1371,6 +1386,7 @@
   </main>
 
   <script src="../i18n.js?v=8"></script>
+  <script src="../video.js?v=1" defer></script>
   <script src="../guide-glossary.js?v=2"></script>
   <script src="../headroom.js?v=2"></script>
   <script>
