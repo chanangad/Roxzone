@@ -3,7 +3,7 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://roxzone.app/</loc>
-    <lastmod>2026-05-26</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
     <image:image>
@@ -13,16 +13,17 @@
   </url>
   <url>
     <loc>https://roxzone.app/featured/</loc>
+    <lastmod>2026-12-09</lastmod>
   </url>
   <url>
     <loc>https://roxzone.app/faq/</loc>
-    <lastmod>2026-05-26</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://roxzone.app/userguide/</loc>
-    <lastmod>2026-11-20</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
