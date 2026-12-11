@@ -19,6 +19,8 @@ post body:
       "image": "assets/guide/06-run.webp",
       "hero": ["garmin-setup-first-hyrox", "alt text"],   (optional photo under the title: assets/blog/<name>-1440.webp,
                                                            -720.webp, -1440.jpg, and <name>-share.jpg for link previews)
+      "share": "best-hyrox-apps-for-garmin",   (optional, when there is no hero: assets/blog/<name>-share.jpg, 1200x630,
+                                                 for link previews only)
       "guide": [["race-plan", "Race Plan in the guide"]],
       "related": ["first-hyrox-pacing"]
     }-->
@@ -40,10 +42,10 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, "blog", "_src")
 SITE = "https://roxzone.app"
 STORE = "https://apps.garmin.com/apps/95ff2e3b-7417-4bcf-8ced-7e4b70113616"
-V = {"styles": "82", "blog": "2", "pixel": "3", "i18n": "7", "headroom": "2", "favicon": "2"}
+V = {"styles": "85", "blog": "12", "pixel": "3", "i18n": "8", "headroom": "2", "favicon": "2"}
 OG_IMAGE = SITE + "/og-v2.jpg"
 # The index filter shows these in this order, only the ones in use.
-CATEGORIES = ["Setup", "Race day", "Pacing", "Training", "Stations", "Updates"]
+CATEGORIES = ["Setup", "Race day", "Pacing", "Training", "Stations", "Compare", "Updates"]
 
 
 def esc(s):
@@ -308,6 +310,10 @@ def post_page(p, posts):
         </picture>
       </figure>
 """.format(r=r, b=base, alt=esc(alt), phone=phone)
+    elif p.get("share"):
+        # A link-preview image with no photo under the title.
+        share, share_size = SITE + "/assets/blog/" + p["share"] + "-share.jpg", (1200, 630)
+        image = share
     posting = {"@type": "BlogPosting", "@id": p["url"] + "#post", "headline": p["title"],
                "description": p["description"], "image": [image, OG_IMAGE],
                "datePublished": p["date"], "dateModified": p["updated"],
@@ -343,7 +349,6 @@ def post_page(p, posts):
             + topbar(r) + """
   <main class="page-shell">
     <article class="post">
-      <nav class="post__crumbs" aria-label="Breadcrumb"><a href="../">Blog</a><span aria-hidden="true"> · </span><span>{cat}</span></nav>
       <h1 class="post__title">{title}</h1>
       <p class="post__meta"><time datetime="{date}">{nice}</time>{updated} · {mins} min read</p>
 {hero}

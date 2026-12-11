@@ -17,7 +17,7 @@
   </url>
   <url>
     <loc>https://roxzone.app/faq/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -40,7 +40,11 @@
   <!-- blog:start (tools/blog_build.py writes this block) -->
   <url>
     <loc>https://roxzone.app/blog/</loc>
-    <lastmod>2026-11-21</lastmod>
+    <lastmod>2026-12-11</lastmod>
+  </url>
+  <url>
+    <loc>https://roxzone.app/blog/best-hyrox-apps-for-garmin/</loc>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://roxzone.app/blog/garmin-setup-first-hyrox/</loc>

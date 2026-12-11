@@ -371,24 +371,8 @@
 }
 
 
-.post__crumbs {
-    margin: 0.6rem 0 0.9rem;
-    font-size: 0.72rem;
-    font-weight: 800;
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-    color: var(--secondary);
-}
-
-.post__crumbs a {
-    color: var(--secondary);
-    text-decoration: none;
-}
-
-.post__crumbs a:hover { text-decoration: underline; text-underline-offset: 3px; }
-
 .post__title {
-    margin: 0 0 0.8rem;
+    margin: 0.6rem 0 0.8rem;
     font-size: clamp(1.9rem, 5.2vw, 2.6rem);
     font-weight: 900;
     letter-spacing: -0.03em;
@@ -427,6 +411,14 @@
     font-size: 1.15rem;
     line-height: 1.7;
     color: var(--ink);
+}
+
+/* A publisher's note under the lede: plainly there, but not part of the story. */
+.post__body .post-disclosure {
+    margin: 0 0 1.7rem;
+    font-size: 0.88rem;
+    line-height: 1.6;
+    color: #8f949e;
 }
 
 .post__body h2 {
@@ -615,6 +607,19 @@
 
 /* The share mock-up: two phones on a dark ground, kept narrower than text. */
 .post-figure--share { max-width: 26rem; margin: 0.8rem auto 1.4rem; }
+.post-figure--plan { max-width: 34rem; margin: 1rem auto 1.6rem; }
+/* Larger watch screens than the guide's pairs, for a post that leans on them. */
+@media (min-width: 561px) {
+    .post__body .rz-pair--wide figure { flex-basis: 13.5rem; }
+    .post__body .rz-pair--wide .rz-flow__shot { width: min(100%, 13.5rem); }
+}
+.post__body .rz-pair--wide figcaption { margin-top: 0.3rem; font-size: 0.85rem; }
+.post-figure figcaption {
+    margin-top: 0.6rem;
+    font-size: 0.85rem;
+    color: #8f949e;
+    text-align: center;
+}
 .post-figure--share img { border-radius: 1.1rem; }
 
 /* ---- Buttons and the closing block ------------------------------------ */
@@ -769,6 +774,11 @@
 
 .post__body .post-summary li:last-child { margin-bottom: 0; }
 
+.post__body .post-summary p:not(.post-summary__title) {
+    margin: 0;
+    color: var(--muted);
+}
+
 /* Bold-led list: the first words carry the point, the rest is detail. */
 .post__body .post-list {
     padding-left: 0;
@@ -812,6 +822,105 @@
     .post-compare { font-size: 0.85rem; }
 }
 
+/* A comparison whose cells are words, not numbers: the last column reads
+   left like the rest, and the app name stays on one line. */
+.post-table--text td:last-child,
+.post-table--text th:last-child { text-align: left; }
+.post-table--text td { vertical-align: top; }
+.post-table--text td:first-child { color: var(--ink); font-weight: 700; white-space: nowrap; }
+.post-table .is-total td:first-child { white-space: nowrap; }
+
+/* The date a set of figures was checked, and the sources behind them. */
+.post__body .post-note {
+    margin: -0.6rem 0 1.4rem;
+    font-size: 0.85rem;
+    color: #8f949e;
+}
+
+.post__body .post-sources {
+    padding-left: 1.1rem;
+    font-size: 0.9rem;
+    color: var(--muted);
+}
+
+.post__body .post-sources li { margin-bottom: 0.35rem; }
+
+.blog-row__cat--compare { color: var(--primary); background: rgba(167, 200, 255, 0.1); }
+
+/* Phones: four columns of words only fit if names may wrap and the type
+   drops a size; otherwise the table scrolls sideways inside its box. */
+@media (max-width: 560px) {
+    .post-table--text { font-size: 0.8rem; }
+    .post-table--text td:first-child { white-space: normal; }
+    .post-table--text th,
+    .post-table--text td { padding: 0.45rem 0.4rem; }
+    .post-table--text th { letter-spacing: 0.04em; font-size: 0.62rem; }
+}
+
+/* Screens of the web app, as phone-shaped cards two to a row. */
+.post-phones {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.1rem;
+    align-items: start;
+    margin: 1.3rem 0 1.5rem;
+}
+
+.post-phones figure { margin: 0; }
+
+.post-phones img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 1.1rem;
+    border: 1px solid var(--outline);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.4);
+}
+
+.post-phones figcaption {
+    margin-top: 0.6rem;
+    font-size: 0.85rem;
+    color: #8f949e;
+    text-align: center;
+}
+
+@media (max-width: 560px) {
+    .post-phones { grid-template-columns: 1fr; max-width: 20rem; margin-left: auto; margin-right: auto; }
+}
+
+/* Numbered steps in the body, the number in the brand blue. */
+.post__body .post-steps { padding-left: 1.3rem; margin: 0 0 1.2rem; }
+.post__body .post-steps li { margin-bottom: 0.65rem; padding-left: 0.3rem; }
+.post__body .post-steps li::marker { color: var(--primary); font-weight: 800; }
+
+/* The comparison a section turns on, set under its heading: what ROXZONE
+   does in bright type, what the others do beneath it. */
+.post__body .post-point {
+    margin: 1.1rem 0 1.5rem;
+    padding: 0.15rem 0 0.2rem 1.1rem;
+    border-left: 2px solid var(--primary);
+}
+
+.post__body .post-point p { margin: 0; text-wrap: pretty; }
+
+.post__body .post-point__us {
+    color: var(--ink);
+    font-size: 1.14rem;
+    font-weight: 600;
+    line-height: 1.5;
+    letter-spacing: -0.01em;
+}
+
+/* Marked up as <strong>, the element for importance, without extra weight. */
+.post__body .post-point__us strong { font-weight: inherit; color: inherit; }
+
+.post__body .post-point__them {
+    margin-top: 0.35rem;
+    font-size: 0.98rem;
+    line-height: 1.6;
+    color: var(--muted);
+}
+
 /* A single takeaway line between sections. */
 .post-tip {
     margin: 1.2rem 0 1.4rem;
@@ -838,4 +947,45 @@
 
 .post-faq h3 {
     margin-top: 1.6rem;
+}
+
+/* A feature matrix: features down the side, apps across, a tick or a cross
+   in each cell. No app's column is highlighted. */
+.post-matrix { table-layout: fixed; }
+.post-matrix th:first-child { width: 36%; }
+.post-matrix thead th { vertical-align: bottom; line-height: 1.35; letter-spacing: 0.06em; }
+.post-matrix thead th:not(:first-child),
+.post-matrix td,
+.post-matrix td:last-child,
+.post-matrix thead th:last-child { text-align: center; padding-left: 0.3rem; padding-right: 0.3rem; }
+.post-matrix tbody th[scope="row"] {
+    font-size: 0.93rem;
+    font-weight: 500;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--muted);
+    background: none;
+}
+.post-matrix .post-matrix__group th {
+    padding-top: 0.75rem;
+    padding-bottom: 0.4rem;
+    text-align: left;
+    color: var(--ink);
+    background: var(--surface-low);
+}
+.post-tick { font-size: 1rem; font-weight: 800; line-height: 1; }
+.post-tick--yes { color: var(--primary); }
+.post-tick--no { color: #6b7078; font-weight: 500; }
+
+/* Phones: app names stand upright so six columns fit without scrolling. */
+@media (max-width: 640px) {
+    .post-matrix th:first-child { width: 42%; }
+    .post-matrix thead th:not(:first-child) { padding: 0.6rem 0; }
+    .post-matrix thead th:not(:first-child) span {
+        display: inline-block;
+        writing-mode: vertical-rl;
+        transform: rotate(180deg);
+        white-space: nowrap;
+    }
+    .post-matrix tbody th[scope="row"] { font-size: 0.85rem; padding-right: 0.3rem; }
 }
