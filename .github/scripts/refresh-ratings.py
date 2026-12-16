@@ -24,6 +24,10 @@ API = "https://apps.garmin.com/api/appsLibraryExternalServices/api/asw/apps/{}"
 APPS = {
     "ROXZONE": "95ff2e3b-7417-4bcf-8ced-7e4b70113616",
     "LoopFace": "df1d472a-ffc8-4890-8820-12cee16da2db",
+    "Beautiful Sugar": "97c10314-5a3b-45a6-b2d4-a07ae73fc9fe",
+    "Frolic": "6615a504-ffcb-4c29-a895-d39735b9c191",
+    "Goal Rings": "6a554c05-30f4-4209-8659-3523cef1520a",
+    "FasTime": "13958c39-ae81-4137-af38-08d10a07a72e",
     "Padel Go": "3f718124-ae33-4086-a695-06ed70efd676",
     "Tennis Go": "c4e0d92b-5e7b-4dde-940d-0f54ebd69922",
     "Pickleball Go": "3664a87d-6d4e-4d39-9257-efb877f2db3f",
