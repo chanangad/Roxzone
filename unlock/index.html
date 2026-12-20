@@ -5,14 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, follow">
   <title>Redirecting to ROXZONE Unlock</title>
-  <meta http-equiv="refresh" content="0; url=../?tab=unlock">
+  <meta http-equiv="refresh" content="0; url=../">
   <link rel="canonical" href="https://roxzone.app/">
   <link rel="icon" type="image/png" href="../favicon.png?v=2">
   <link rel="apple-touch-icon" href="../favicon.png?v=2">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../styles.css?v=85">
+  <link rel="stylesheet" href="../styles.css?v=86">
   <script src="../pixel.js?v=3" defer></script>
 </head>
 <body>
@@ -31,9 +31,7 @@
   </main>
 
   <script>
-    const params = new URLSearchParams(window.location.search);
-    params.set("tab", "unlock");
-    window.location.replace(`../?${params.toString()}`);
+    window.location.replace("../" + window.location.search);
   </script>
 </body>
 </html>

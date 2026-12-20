@@ -1,39 +1,116 @@
 <!doctype html>
 <html lang="en">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Already bought ROXZONE? | ROXZONE</title>
+  <meta name="description" content="Your ROXZONE licence stays with your watch. What to do if the claim code changed after a reinstall.">
   <meta name="robots" content="noindex, follow">
-  <title>Redirecting to ROXZONE Restore</title>
-  <meta http-equiv="refresh" content="0; url=../?tab=restore">
-  <link rel="canonical" href="https://roxzone.app/">
+  <meta name="theme-color" content="#0b0b0c">
+  <link rel="canonical" href="https://roxzone.app/restore/">
   <link rel="icon" type="image/png" href="../favicon.png?v=2">
   <link rel="apple-touch-icon" href="../favicon.png?v=2">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../styles.css?v=85">
+  <link rel="stylesheet" href="../styles.css?v=86">
   <script src="../pixel.js?v=3" defer></script>
 </head>
+
 <body>
-  <header class="topbar">
-    <a class="topbar__brand" href="../">ROXZONE</a>
-    <nav class="topbar__nav">
-      <span class="topbar__tab topbar__tab--active">Store</span>
+  <header class="topbar" data-headroom>
+    <a href="../" class="topbar__brand notranslate" translate="no">ROXZONE</a>
+    <button type="button" class="topbar__burger" aria-label="Menu" aria-expanded="false" aria-controls="topnav"><i></i><i></i><i></i></button>
+    <nav class="topbar__nav" id="topnav">
+      <a href="../userguide/" class="topbar__tab topbar__tab--dim">Guide</a>
+      <a href="../faq/" class="topbar__tab topbar__tab--dim notranslate" translate="no">FAQ</a>
+      <a href="../blog/" class="topbar__tab topbar__tab--dim">Blog</a>
+      <a class="topbar__store" href="https://apps.garmin.com/apps/95ff2e3b-7417-4bcf-8ced-7e4b70113616" target="_blank" rel="noopener"><img src="../assets/connect-iq-badge-black.svg" width="278" height="95" alt="Available on the Connect IQ Store" loading="lazy" decoding="async"></a>
     </nav>
+    <nav class="modeswitch" aria-label="Store or account">
+      <a href="../" class="modeswitch__opt modeswitch__opt--on notranslate" translate="no" aria-current="page">Store</a>
+      <a href="/me" class="modeswitch__opt">My<span class="notranslate" translate="no">&nbsp;ROXZONE</span></a>
+    </nav>
+    <div class="topbar__lang" data-lang-picker></div>
   </header>
 
+  <!-- Where the watch's own "Restore Purchase" row lands (it opens
+       /restore/?code=RZ-...&app=ROXZONE), along with old ?tab=restore links.
+       Self-serve restore was retired in Sep 2026: claim codes are derived
+       from the device since 4.7.0 and survive a reinstall, and one licence
+       unlocks one watch. The one case that still needs a move (an older
+       short code after a reinstall) goes through email. A new watch is not
+       advertised as a move; those emails are judged case by case. -->
   <main class="page-shell">
-    <section class="panel panel--narrow">
-      <h1 class="panel__title">Opening Restore</h1>
-      <p class="page-copy">Redirecting to the ROXZONE restore page...</p>
+    <section class="panel panel--narrow restore-help">
+      <h1 class="panel__title">Already bought ROXZONE?</h1>
+      <p class="page-copy">Your licence stays with your watch. Open<span class="notranslate" translate="no">&nbsp;ROXZONE&nbsp;</span>with your phone nearby and it unlocks by itself. One licence unlocks one watch.</p>
+
+      <div class="restore-help__card">
+        <p class="restore-help__sub">Code changed after a reinstall?</p>
+        <p class="page-copy">Email us with your purchase email and the code on your watch, and we'll move it for you.</p>
+        <p class="restore-help__code" id="restore-code" hidden>Code on this watch<strong class="notranslate" translate="no" id="restore-code-value"></strong></p>
+        <a class="pay-button pay-button--restore restore-help__button notranslate" translate="no" id="restore-email"
+           href="mailto:hello@roxzone.app?subject=Move%20my%20ROXZONE%20licence">Email hello@roxzone.app</a>
+      </div>
+
+      <ul class="restore-help__links">
+        <li>Paid and still locked? <a href="../userguide/#still-locked">See what to check</a></li>
+        <li>Not unlocked yet? <a id="restore-store" href="../">Go to the store</a></li>
+      </ul>
     </section>
   </main>
 
   <script>
-    const params = new URLSearchParams(window.location.search);
-    params.set("tab", "restore");
-    window.location.replace(`../?${params.toString()}`);
+    // The watch passes its claim code. Show it back, grouped in fours the way
+    // the watch draws it, put it in the email, and carry it to the store.
+    (function () {
+      var raw = new URLSearchParams(window.location.search).get("code") || "";
+      var text = raw.trim().toUpperCase();
+      if (text.indexOf("RZ") === 0) {
+        text = text.replace(/^RZ/, "").replace(/^[^0-9-]/, "");
+        if (text.charAt(0) === "-") { text = text.slice(1); }
+      }
+      // A hyphen still leading is a minus sign: the oldest builds wrote real
+      // codes like RZ--1830119053. Same rule as the store form.
+      var sign = text.charAt(0) === "-" ? "-" : "";
+      var digits = text.replace(/\D/g, "");
+      if (!digits || digits.length > 20) { return; }
+
+      var grouped = "";
+      for (var i = 0; i < digits.length; i += 4) {
+        if (i > 0) { grouped += " "; }
+        grouped += digits.substring(i, i + 4);
+      }
+      var shown = "RZ-" + sign + grouped;
+      var code = "RZ-" + sign + digits;
+
+      document.getElementById("restore-code-value").textContent = shown;
+      document.getElementById("restore-code").hidden = false;
+      document.getElementById("restore-email").href =
+        "mailto:hello@roxzone.app?subject=" + encodeURIComponent("Move my ROXZONE licence") +
+        "&body=" + encodeURIComponent("Code on my watch: " + shown + "\nEmail I bought with: ");
+      document.getElementById("restore-store").href = "../?code=" + encodeURIComponent(code);
+    })();
   </script>
+  <script src="../i18n.js?v=8"></script>
+  <script src="../headroom.js?v=2"></script>
+
+  <footer class="site-footer">
+    <nav class="site-footer__links">
+      <a href="../">Home</a>
+      <a href="../userguide/">User Guide</a>
+      <a href="../blog/">Blog</a>
+      <a href="https://www.instagram.com/roxzone.app" target="_blank" rel="noopener">Instagram</a>
+      <a href="../featured/?from=footer">Get featured</a>
+      <a href="https://www.reddit.com/r/roxzone_app/" target="_blank" rel="noopener">Reddit</a>
+      <a href="../privacy/">Privacy Policy</a>
+      <a href="../refund/">Refund Policy</a>
+      <a href="mailto:hello@roxzone.app">Support</a>
+    </nav>
+    <p class="site-footer__legal">ROXZONE is an independent training tool and is not affiliated with or endorsed by HYROX.</p>
+    <p class="site-footer__copy">© 2026 Chan Digital. All rights reserved.</p>
+  </footer>
 </body>
 </html>
