@@ -1027,10 +1027,19 @@ font[style*="background-color"] {
     line-height: 1.6;
 }
 
+/* The site's body-link colour (as in the FAQ and guide), with a hairline
+   underline: at this size the default one reads as a heavy white rule. */
 .restore-help__links a {
-    color: var(--ink);
+    color: var(--primary);
     text-decoration: underline;
-    text-underline-offset: 3px;
+    text-decoration-thickness: 1px;
+    text-decoration-color: color-mix(in srgb, var(--primary) 45%, transparent);
+    text-underline-offset: 4px;
+    transition: text-decoration-color 140ms ease;
+}
+
+.restore-help__links a:hover {
+    text-decoration-color: var(--primary);
 }
 
 /* The question is longer than the two-word titles this size was drawn for;
