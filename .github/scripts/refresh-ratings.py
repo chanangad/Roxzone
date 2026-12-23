@@ -25,6 +25,7 @@ APPS = {
     "ROXZONE": "95ff2e3b-7417-4bcf-8ced-7e4b70113616",
     "LoopFace": "df1d472a-ffc8-4890-8820-12cee16da2db",
     "Beautiful Sugar": "97c10314-5a3b-45a6-b2d4-a07ae73fc9fe",
+    "Statesman": "4ebe3e5b-bfbb-4e7f-be3e-21a9cd2dd7d9",
     "Frolic": "6615a504-ffcb-4c29-a895-d39735b9c191",
     "Goal Rings": "6a554c05-30f4-4209-8659-3523cef1520a",
     "FasTime": "13958c39-ae81-4137-af38-08d10a07a72e",
@@ -39,6 +40,10 @@ APPS = {
     "QRGANISER": "6237b782-54a1-4fb0-9755-517a360eda17",
     "Earn Your Beer": "4d3c35ad-1c2a-49dc-a9d0-5779c168c82f",
 }
+# Just launched: their cards start without a score, and get one by themselves
+# at NEW_MIN_REVIEWS reviews. Until then they are skipped, not an error.
+NEW = {"Statesman"}
+NEW_MIN_REVIEWS = 2
 
 args = [a for a in sys.argv[1:] if not a.startswith("--")]
 dry = "--dry-run" in sys.argv
@@ -50,6 +55,9 @@ for name, uuid in APPS.items():
     req = urllib.request.Request(API.format(uuid), headers={"User-Agent": "Mozilla/5.0"})
     d = json.load(urllib.request.urlopen(req, timeout=20))
     avg_raw, count = d.get("averageRating"), d.get("reviewCount")
+    if name in NEW and (count or 0) < NEW_MIN_REVIEWS:
+        print(f"{name:16} new, {count or 0} reviews: no score yet")
+        continue
     if not isinstance(count, int) or count < 1 or not isinstance(avg_raw, (int, float)) or not 1 <= avg_raw <= 5:
         sys.exit(f"{name}: unexpected rating {avg_raw!r} ({count!r}); nothing written")
     ratings[name] = (avg_raw, count)
@@ -92,6 +100,9 @@ html = re.sub(r'("ratingValue": ")[\d.]+(",\s*"bestRating": "5",\s*"worstRating"
 for name, (a, c) in ratings.items():
     if name == "ROXZONE":
         continue
+    if name in NEW:      # first score: give the card the element the others have
+        html = re.sub(r'(translate="no">' + re.escape(name) + r'</span>\s*<span class="fleet-card__meta">[^<]*)(</span>)',
+                      lambda m: m.group(1) + '<span class="fleet-card__score"><span class="fleet-card__star">★</span> 0.0 (0)</span>' + m.group(2), html)
     pat = re.compile(r'(translate="no">' + re.escape(name) +
                      r'</span>\s*<span class="fleet-card__meta">[^<]*<span class="fleet-card__score">'
                      r'<span class="fleet-card__star">★</span> )[\d.]+ \(\d+\)')
