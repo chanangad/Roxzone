@@ -42,7 +42,8 @@ if WATCH_529_LIVE:
 # Guide text -> watch string id. Only the watch's own labels: anything the
 # guide shows from roxzone.app is translated by Google with the site.
 TERMS = {
-    "About": "About", "Auto Add Runs": "RunBwStationsLabel", "Build on Phone": "RacePlanBuild",
+    "About": "About", "Activity type": "ActivityTypeLabel", "Auto": "ActivityTypeAuto",
+    "Cardio": "ActivityTypeCardio", "Run": "ActivityTypeRun", "Auto Add Runs": "RunBwStationsLabel", "Build on Phone": "RacePlanBuild",
     "Cancel changes": "ActionCancelChanges", "Clear History": "ClearHistory",
     "Continue": "Continue", "Continue >>": "ContinueArrow",
     "Could not sync - try again": "RacePlanFailed", "Cum D": "CumDelta", "Custom": "Custom",
@@ -73,9 +74,11 @@ TERMS = {
 # Section-specific: the same English word is another id there, or is the
 # website's button rather than the watch's.
 BY_SECTION = {("Start", "warm-up"): "StartWorkout"}
-ONLY_IN = {"Delete": {"quick-start-row"}, "Rename": {"quick-start-row"}}
+ONLY_IN = {"Delete": {"quick-start-row"}, "Rename": {"quick-start-row"},
+           "Auto": {"activity-type"}, "Run": {"activity-type"}, "Cardio": {"activity-type"}}
 
 HEADINGS = {"review & start": "ReviewAndStart", "run screen": "RunScreenLabel",
+            "activity type": "ActivityTypeLabel",
             "warm-up": "WarmUpLabel", "undo last lap": "UndoLastLap",
             "manual unlock": "ManualUnlock", "full hyrox": "OfficialHyrox",
             "custom hyrox": "CustomWorkout", "online results": "CloudLinksLabel"}
