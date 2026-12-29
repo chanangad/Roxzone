@@ -44,7 +44,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=88">
+  <link rel="stylesheet" href="./styles.css?v=90">
   <link rel="stylesheet" href="./blog.css?v=1">
 
   <script>
@@ -210,12 +210,26 @@
                the app (run, lap, station, result). Reduced motion, save-data
                and any load failure keep the still. -->
           <canvas id="hero-scrub" class="hero__scrub" aria-hidden="true"></canvas>
+          <!-- What the screen on show is saying, in the manner of the store
+               posters: a hairline from the number to its name. Positions are
+               percentages of the square the watch is drawn in. -->
+          <div class="hero-anno" id="hero-anno" aria-hidden="true">
+            <span class="anno anno--l s0 is-on" style="--y:49.5%;--to:32%">Live pace</span>
+            <span class="anno anno--r s0 is-on" style="--y:57.6%;--to:64%">Ahead of plan</span>
+            <span class="anno anno--l s1" style="--y:38.3%;--to:35.5%">Lap time</span>
+            <span class="anno anno--r s1" style="--y:50.5%;--to:70%">vs your plan</span>
+            <span class="anno anno--l s2" style="--y:48%;--to:25.5%">Station time</span>
+            <span class="anno anno--r s2" style="--y:69.3%;--to:60.5%">Heart rate zone</span>
+            <span class="anno anno--l s3" style="--y:40.3%;--to:26.5%">Finish time</span>
+            <span class="anno anno--r s3" style="--y:68%;--to:68.5%">Share it</span>
+          </div>
           <div class="hero-steps" id="hero-steps">
-            <p class="hero-steps__cap is-on">Live pace on every run</p>
-            <p class="hero-steps__cap">Ahead or behind your plan, every lap</p>
-            <p class="hero-steps__cap">Every station and Roxzone timed</p>
-            <p class="hero-steps__cap">Your result, ready to share</p>
-            <div class="hero-steps__dots" aria-hidden="true"><i class="is-on"></i><i></i><i></i><i></i></div>
+            <span class="hero-steps__count notranslate" translate="no" aria-hidden="true"><b id="hero-count">01</b> / 04</span>
+            <p class="hero-steps__cap is-on">Live <em>pace</em></p>
+            <p class="hero-steps__cap">Ahead or <em>behind</em></p>
+            <p class="hero-steps__cap">Every <em>station</em></p>
+            <p class="hero-steps__cap">Your <em>result</em></p>
+            <span class="hero-steps__bar" aria-hidden="true"><i></i></span>
           </div>
         </div>
       </div>
@@ -1244,7 +1258,8 @@
       const FADE_MS = 220;
       const ctx = canvas.getContext("2d");
       const caps = steps ? steps.querySelectorAll(".hero-steps__cap") : [];
-      const dots = steps ? steps.querySelectorAll(".hero-steps__dots i") : [];
+      const annos = document.querySelectorAll("#hero-anno .anno");
+      const count = document.getElementById("hero-count");
 
       let watch = null;
       const run = new Array(RUN_N).fill(null);
@@ -1292,7 +1307,9 @@
         if (s !== step) {
           step = s;
           for (let i = 0; i < caps.length; i++) { caps[i].classList.toggle("is-on", i === s); }
-          for (let i = 0; i < dots.length; i++) { dots[i].classList.toggle("is-on", i === s); }
+          for (let i = 0; i < annos.length; i++) { annos[i].classList.toggle("is-on", annos[i].classList.contains("s" + s)); }
+          if (count) { count.textContent = "0" + (s + 1); }
+          if (!pinned()) { hero.style.setProperty("--race", ((s + 1) / 4).toFixed(3)); }
         }
         show(imageFor(step));
       }
@@ -1391,6 +1408,7 @@
         // the text the hero is gone in one short scroll, so there the race
         // plays by itself (below).
         if (pinned()) {
+          hero.style.setProperty("--race", Math.max(0.04, p).toFixed(4));
           setStep(p < 0.2 ? 0 : p < 0.45 ? 1 : p < 0.7 ? 2 : 3);
         }
       }
