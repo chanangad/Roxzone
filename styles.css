@@ -3903,25 +3903,34 @@ font[style*="background-color"] {
     margin-bottom: 7rem;
 }
 
+/* Side by side the whole section is pinned: copy and watch both stay put
+   while the page scrolls through the row's extra height, and the script
+   lights the four lines in turn over that stretch. */
 .race-grid {
     display: grid;
     grid-template-columns: minmax(280px, 0.8fr) minmax(0, 1fr);
-    grid-template-areas:
-        "head  media"
-        "steps media";
+    grid-template-areas: "copy media";
+    grid-template-rows: minmax(calc(40rem + 80vh), auto);
     column-gap: 3.5rem;
-    row-gap: 2rem;
     align-items: start;
 }
 
-.race-feature__header { grid-area: head; }
-.race-steps { grid-area: steps; }
+.race-copy {
+    grid-area: copy;
+    position: sticky;
+    top: 6.5rem;
+    display: grid;
+    gap: 2rem;
+}
 
 .race-media {
     grid-area: media;
     position: sticky;
     top: 6.5rem;
     align-self: start;
+    /* Never taller than the window, so the whole watch shows while pinned. */
+    width: min(100%, calc(100vh - 8.5rem));
+    justify-self: center;
 }
 
 /* A deliberate dark tile, not a picture melting into the page. */
@@ -4088,8 +4097,17 @@ font[style*="background-color"] {
             "head"
             "media"
             "steps";
+        grid-template-rows: auto;
         row-gap: 1.4rem;
     }
+
+    /* The wrapper steps aside so the watch can sit between heading and lines. */
+    .race-copy {
+        display: contents;
+    }
+
+    .race-feature__header { grid-area: head; }
+    .race-steps { grid-area: steps; }
 
     .race-media {
         top: 0.5rem;

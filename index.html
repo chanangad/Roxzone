@@ -44,7 +44,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=91">
+  <link rel="stylesheet" href="./styles.css?v=92">
   <link rel="stylesheet" href="./blog.css?v=1">
 
   <script>
@@ -454,32 +454,13 @@
          left, watch on the right, so it alternates with Race Plan below. -->
     <section class="race-feature" id="on-your-watch" aria-labelledby="race-title">
       <div class="race-grid">
+        <div class="race-copy">
         <header class="race-feature__header">
           <p class="plan-feature__eyebrow">New in 5.3.1</p>
           <h2 id="race-title" class="plan-feature__title">On your watch</h2>
           <p class="plan-feature__lede">Every screen redrawn for a glance at race pace: bigger numbers,
             one place for each thing, and your plan always in sight.</p>
         </header>
-
-        <div class="race-media">
-          <div class="race-card">
-            <img src="./assets/hero/still.jpg" width="1024" height="1024" loading="lazy" decoding="async"
-                 alt="ROXZONE on a Garmin fenix: Run 2 with live pace 4:41, timer 2:25, 0:06 ahead of plan and heart rate 152">
-            <canvas id="race-canvas" class="race-canvas" aria-hidden="true"></canvas>
-            <!-- Callouts as on the store posters: a hairline from a number to
-                 its name. Positions are percentages of the square. -->
-            <div class="race-anno" aria-hidden="true">
-              <span class="anno anno--l s0 is-on" style="--y:49.5%;--to:32%">Live pace</span>
-              <span class="anno anno--r s0 is-on" style="--y:57.6%;--to:64%">Ahead of plan</span>
-              <span class="anno anno--l s1" style="--y:38.3%;--to:35.5%">Lap time</span>
-              <span class="anno anno--r s1" style="--y:50.5%;--to:70%">vs your plan</span>
-              <span class="anno anno--l s2" style="--y:48%;--to:25.5%">Station time</span>
-              <span class="anno anno--r s2" style="--y:69.3%;--to:60.5%">Heart rate zone</span>
-              <span class="anno anno--l s3" style="--y:40.3%;--to:26.5%">Finish time</span>
-              <span class="anno anno--r s3" style="--y:68%;--to:68.5%">Share it</span>
-            </div>
-          </div>
-        </div>
 
         <ol class="race-steps">
           <li class="race-step is-on">
@@ -503,6 +484,27 @@
             <p>Finish time, runs, stations and Roxzone the moment you stop. Press SELECT to share it.</p></div>
           </li>
         </ol>
+        </div>
+
+        <div class="race-media">
+          <div class="race-card">
+            <img src="./assets/hero/still.jpg" width="1024" height="1024" loading="lazy" decoding="async"
+                 alt="ROXZONE on a Garmin fenix: Run 2 with live pace 4:41, timer 2:25, 0:06 ahead of plan and heart rate 152">
+            <canvas id="race-canvas" class="race-canvas" aria-hidden="true"></canvas>
+            <!-- Callouts as on the store posters: a hairline from a number to
+                 its name. Positions are percentages of the square. -->
+            <div class="race-anno" aria-hidden="true">
+              <span class="anno anno--l s0 is-on" style="--y:49.5%;--to:32%">Live pace</span>
+              <span class="anno anno--r s0 is-on" style="--y:57.6%;--to:64%">Ahead of plan</span>
+              <span class="anno anno--l s1" style="--y:38.3%;--to:35.5%">Lap time</span>
+              <span class="anno anno--r s1" style="--y:50.5%;--to:70%">vs your plan</span>
+              <span class="anno anno--l s2" style="--y:48%;--to:25.5%">Station time</span>
+              <span class="anno anno--r s2" style="--y:69.3%;--to:60.5%">Heart rate zone</span>
+              <span class="anno anno--l s3" style="--y:40.3%;--to:26.5%">Finish time</span>
+              <span class="anno anno--r s3" style="--y:68%;--to:68.5%">Share it</span>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -1431,6 +1433,7 @@
       const steps = section.querySelectorAll(".race-step");
       const annos = section.querySelectorAll(".anno");
       const media = section.querySelector(".race-media");
+      const grid = section.querySelector(".race-grid");
       const KEYS = ["run", "popup", "station", "summary"];
 
       let watch = null;
@@ -1526,11 +1529,23 @@
         if (!live || performance.now() < holdUntil) { return; }
         const rect = section.getBoundingClientRect();
         if (rect.bottom < 0 || rect.top > window.innerHeight) { return; }
-        let line = window.innerHeight * 0.5;
         const m = media.getBoundingClientRect();
-        if (getComputedStyle(media).position === "sticky" && m.width > window.innerWidth * 0.7) {
-          line = m.bottom + (window.innerHeight - m.bottom) * 0.4;
+        // Side by side, the whole section is pinned and the page scrolls
+        // "through" it: how far the watch has travelled down its column
+        // chooses the line, a quarter of the way each, so all four have
+        // their turn while the watch is in full view.
+        if (m.width <= window.innerWidth * 0.7) {
+          const g = grid.getBoundingClientRect();
+          const travel = g.height - m.height;
+          if (travel > 200) {
+            const p = Math.min(Math.max((m.top - g.top) / travel, 0), 1);
+            setStep(Math.min(3, Math.floor(p * 4)));
+            return;
+          }
         }
+        // Stacked: the watch is pinned at the top and the lines scroll under
+        // it; the one nearest the middle of what is left chooses.
+        const line = m.bottom + (window.innerHeight - m.bottom) * 0.4;
         let best = 0, bestD = Infinity;
         for (let i = 0; i < steps.length; i++) {
           const r = steps[i].getBoundingClientRect();
