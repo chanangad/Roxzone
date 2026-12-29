@@ -560,170 +560,6 @@ font[style*="background-color"] {
     transition: opacity 0.5s ease;
 }
 
-/* The hero's race, set in the page's own type: a count, a two-word headline
-   for the screen on show, and a hairline that fills as the race goes on. All
-   four headlines are in the page (so the translation widget translates each
-   in place) and the script switches which one shows. Hidden until the script
-   has taken over from the still. */
-.hero-steps {
-    position: absolute;
-    left: 1.1rem;
-    right: 1.1rem;
-    bottom: 1rem;
-    z-index: 3;
-    display: none;
-    pointer-events: none;
-}
-
-.hero--video .hero-steps {
-    display: block;
-}
-
-.hero-steps__count {
-    display: block;
-    margin-bottom: 0.3rem;
-    font-size: 0.68rem;
-    font-weight: 800;
-    letter-spacing: 0.2em;
-    color: var(--muted);
-    font-variant-numeric: tabular-nums;
-}
-
-.hero-steps__count b {
-    font-weight: 800;
-    color: var(--primary);
-}
-
-/* The headlines share one line box and slide up through it. */
-.hero-steps__cap {
-    position: absolute;
-    left: 0;
-    bottom: 0.7rem;
-    margin: 0;
-    font-size: clamp(1.35rem, 5.4vw, 1.9rem);
-    font-weight: 900;
-    line-height: 1;
-    letter-spacing: -0.035em;
-    word-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--ink);
-    white-space: nowrap;
-    opacity: 0;
-    transform: translateY(0.5em);
-    transition: opacity 0.22s ease, transform 0.32s cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-
-.hero-steps__cap em {
-    font-style: normal;
-    color: var(--primary);
-}
-
-.hero-steps__cap.is-on {
-    opacity: 1;
-    transform: none;
-    transition-delay: 0.08s;
-}
-
-.hero-steps__count {
-    padding-bottom: calc(clamp(1.35rem, 5.4vw, 1.9rem) + 0.75rem);
-}
-
-.hero-steps__bar {
-    display: block;
-    height: 2px;
-    background: rgba(255, 255, 255, 0.14);
-    border-radius: 1px;
-    overflow: hidden;
-}
-
-.hero-steps__bar i {
-    display: block;
-    height: 100%;
-    background: var(--primary);
-    transform-origin: left center;
-    transform: scaleX(var(--race, 0.25));
-    transition: transform 0.35s ease;
-}
-
-/* Callouts, as on the store posters: the name of a number at the edge, a
-   hairline running in to it, a dot where it lands. The box is the square the
-   watch is drawn in (the canvas is contain-fit in the card). */
-.hero-anno {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    width: min(100%, var(--card-h, 100%));
-    aspect-ratio: 1;
-    max-height: 100%;
-    transform: translate(-50%, -50%);
-    z-index: 3;
-    display: none;
-    pointer-events: none;
-}
-
-.hero--video .hero-anno {
-    display: block;
-}
-
-.anno {
-    position: absolute;
-    top: var(--y);
-    box-sizing: border-box;
-    padding-bottom: 4px;
-    margin-top: -1.35em;
-    font-size: 0.66rem;
-    font-weight: 600;
-    line-height: 1.35;
-    letter-spacing: 0.01em;
-    color: var(--ink);
-    white-space: nowrap;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.55);
-    opacity: 0;
-    transition: opacity 0.2s ease, clip-path 0.38s cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-
-.anno::after {
-    content: "";
-    position: absolute;
-    bottom: -3px;
-    width: 5px;
-    height: 5px;
-    border-radius: 50%;
-    background: #fff;
-}
-
-.anno--l {
-    left: 2.5%;
-    width: calc(var(--to) - 2.5%);
-    text-align: left;
-    clip-path: inset(-6px 100% -6px 0);
-}
-
-.anno--l::after {
-    right: -2px;
-}
-
-.anno--r {
-    right: 2.5%;
-    width: calc(100% - var(--to) - 2.5%);
-    text-align: right;
-    clip-path: inset(-6px 0 -6px 100%);
-}
-
-.anno--r::after {
-    left: -2px;
-}
-
-.anno.is-on {
-    opacity: 1;
-    clip-path: inset(-6px -6px -6px -6px);
-    transition-delay: 0.12s;
-}
-
-.anno--r.is-on {
-    transition-delay: 0.2s;
-}
-
 /* Scroll also drives a dolly-in: --scrub (0 to 1) comes from the same handler
    that scrubs the clip, and --zoom-range sets how far the watch travels toward
    the viewer. Scale is a compositor-only property, so this stays smooth on
@@ -1653,23 +1489,11 @@ font[style*="background-color"] {
             "note";
     }
 
-    /* One column: the watch stays pinned under the header while the title
-       and price card scroll past below it, so the race on its screen can
-       play out as the visitor scrolls. --pin-top is the header's lower edge,
-       kept by the hero script (the header tucks away on scroll). */
-    .hero--video .hero__media {
-        position: sticky;
-        top: var(--pin-top, 0px);
-        z-index: 4;
-        background: var(--bg);
-    }
-
     .hero__image-card {
         min-height: 420px;
         /* Single column: nothing sits beside the watch, so it can push well past
-           the card. Kept small now that the watch is pinned and its screen
-           is the thing to read: a big zoom cropped the watch. */
-        --zoom-range: 0.1;
+           the card and read as coming out of the screen. */
+        --zoom-range: 0.3;
     }
 }
 
@@ -4071,6 +3895,216 @@ font[style*="background-color"] {
    below, all stacking on phones. The artwork is a plain image slot. */
 /* 7rem above and below - the same air Social Share leaves before the
    reviews, so the three feature blocks sit at one rhythm. */
+/* On your watch: copy left, watch right (Race Plan below has its artwork on
+   the left, so the sections alternate). The watch tile stays in view while
+   the four lines scroll past it. */
+.race-feature {
+    margin-top: 7rem;
+    margin-bottom: 7rem;
+}
+
+.race-grid {
+    display: grid;
+    grid-template-columns: minmax(280px, 0.8fr) minmax(0, 1fr);
+    grid-template-areas:
+        "head  media"
+        "steps media";
+    column-gap: 3.5rem;
+    row-gap: 2rem;
+    align-items: start;
+}
+
+.race-feature__header { grid-area: head; }
+.race-steps { grid-area: steps; }
+
+.race-media {
+    grid-area: media;
+    position: sticky;
+    top: 6.5rem;
+    align-self: start;
+}
+
+/* A deliberate dark tile, not a picture melting into the page. */
+.race-card {
+    position: relative;
+    aspect-ratio: 1;
+    border-radius: 1.5rem;
+    overflow: hidden;
+    background: #05080d;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.race-card img,
+.race-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.race-canvas {
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+.race--live .race-canvas {
+    opacity: 1;
+}
+
+.race-anno {
+    position: absolute;
+    inset: 0;
+    display: none;
+    pointer-events: none;
+}
+
+.race--live .race-anno {
+    display: block;
+}
+
+/* Callouts: the name of a number at the edge, a hairline in to it, a dot
+   where it lands. */
+.anno {
+    position: absolute;
+    top: var(--y);
+    box-sizing: border-box;
+    padding-bottom: 4px;
+    margin-top: -1.35em;
+    font-size: clamp(0.66rem, 1.05vw, 0.8rem);
+    font-weight: 600;
+    line-height: 1.35;
+    letter-spacing: 0.01em;
+    color: var(--ink);
+    white-space: nowrap;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.55);
+    opacity: 0;
+    transition: opacity 0.2s ease, clip-path 0.38s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.anno::after {
+    content: "";
+    position: absolute;
+    bottom: -3px;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #fff;
+}
+
+.anno--l {
+    left: 3%;
+    width: calc(var(--to) - 3%);
+    text-align: left;
+    clip-path: inset(-6px 100% -6px 0);
+}
+
+.anno--l::after { right: -2px; }
+
+.anno--r {
+    right: 3%;
+    width: calc(100% - var(--to) - 3%);
+    text-align: right;
+    clip-path: inset(-6px 0 -6px 100%);
+}
+
+.anno--r::after { left: -2px; }
+
+.anno.is-on {
+    opacity: 1;
+    clip-path: inset(-6px -6px -6px -6px);
+    transition-delay: 0.12s;
+}
+
+.anno--r.is-on { transition-delay: 0.2s; }
+
+/* The four lines. Lit all the time without the script; with it, the one on
+   show is lit and the rest step back. */
+.race-steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.4rem;
+}
+
+.race-step {
+    display: grid;
+    grid-template-columns: 2.2rem minmax(0, 1fr);
+    gap: 0.4rem;
+    padding: 1.05rem 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    cursor: pointer;
+    transition: opacity 0.3s ease;
+}
+
+.race--live .race-step { opacity: 0.38; }
+.race--live .race-step.is-on { opacity: 1; }
+
+.race-step__n {
+    padding-top: 0.28rem;
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+    color: var(--primary);
+    font-variant-numeric: tabular-nums;
+}
+
+.race-step h3 {
+    margin: 0 0 0.35rem;
+    font-size: 1.45rem;
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: -0.035em;
+    word-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink);
+}
+
+.race-step h3 em {
+    font-style: normal;
+    color: var(--primary);
+}
+
+.race-step p {
+    margin: 0;
+    max-width: 26rem;
+    color: var(--muted);
+    font-size: 0.98rem;
+    line-height: 1.55;
+}
+
+/* One column: heading, then the watch pinned under the header, then the
+   lines with room between them so each gets its turn. */
+@media (max-width: 980px) {
+    .race-feature {
+        margin-top: 4.5rem;
+        margin-bottom: 4.5rem;
+    }
+
+    .race-grid {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas:
+            "head"
+            "media"
+            "steps";
+        row-gap: 1.4rem;
+    }
+
+    .race-media {
+        top: 0.5rem;
+        z-index: 4;
+        max-width: 26rem;
+        width: min(100%, 52vh);
+        margin: 0 auto;
+    }
+
+    .race-step {
+        padding: 1.6rem 0;
+        min-height: 16vh;
+    }
+}
+
 .plan-feature {
     margin-top: 7rem;
     margin-bottom: 7rem;

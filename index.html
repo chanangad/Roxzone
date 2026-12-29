@@ -44,7 +44,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=90">
+  <link rel="stylesheet" href="./styles.css?v=91">
   <link rel="stylesheet" href="./blog.css?v=1">
 
   <script>
@@ -203,34 +203,11 @@
     <section class="hero">
       <div class="hero__media">
         <div class="hero__image-card">
-          <img id="hero-still" src="./assets/hero-still-531.jpg" alt="ROXZONE on a Garmin watch: Run 2 with live pace 4:41, timer 2:25, 0:06 ahead of plan and heart rate 152" width="1024" height="1024">
-          <!-- The watch runs a race as the page scrolls: the still above is
-               the page until the script has the watch and its first screen,
-               then the canvas draws the watch with real screens captured from
-               the app (run, lap, station, result). Reduced motion, save-data
-               and any load failure keep the still. -->
+          <img id="hero-still" src="./assets/hero-still.jpg" alt="ROXZONE HYROX Tracker app shown on a Garmin watch face" width="1024" height="1024">
+          <!-- Scroll-scrubbed product clip in place of the still: scrolling the
+               hero plays the whole clip. The image underneath stays the page
+               for reduced-motion, save-data, and any load failure. -->
           <canvas id="hero-scrub" class="hero__scrub" aria-hidden="true"></canvas>
-          <!-- What the screen on show is saying, in the manner of the store
-               posters: a hairline from the number to its name. Positions are
-               percentages of the square the watch is drawn in. -->
-          <div class="hero-anno" id="hero-anno" aria-hidden="true">
-            <span class="anno anno--l s0 is-on" style="--y:49.5%;--to:32%">Live pace</span>
-            <span class="anno anno--r s0 is-on" style="--y:57.6%;--to:64%">Ahead of plan</span>
-            <span class="anno anno--l s1" style="--y:38.3%;--to:35.5%">Lap time</span>
-            <span class="anno anno--r s1" style="--y:50.5%;--to:70%">vs your plan</span>
-            <span class="anno anno--l s2" style="--y:48%;--to:25.5%">Station time</span>
-            <span class="anno anno--r s2" style="--y:69.3%;--to:60.5%">Heart rate zone</span>
-            <span class="anno anno--l s3" style="--y:40.3%;--to:26.5%">Finish time</span>
-            <span class="anno anno--r s3" style="--y:68%;--to:68.5%">Share it</span>
-          </div>
-          <div class="hero-steps" id="hero-steps">
-            <span class="hero-steps__count notranslate" translate="no" aria-hidden="true"><b id="hero-count">01</b> / 04</span>
-            <p class="hero-steps__cap is-on">Live <em>pace</em></p>
-            <p class="hero-steps__cap">Ahead or <em>behind</em></p>
-            <p class="hero-steps__cap">Every <em>station</em></p>
-            <p class="hero-steps__cap">Your <em>result</em></p>
-            <span class="hero-steps__bar" aria-hidden="true"><i></i></span>
-          </div>
         </div>
       </div>
 
@@ -469,6 +446,66 @@
          reason to buy. Same two-column bones as Social Share below, mirrored
          - artwork left, copy right - so the two sections alternate. Three
          steps and the builder link close it. -->
+    <!-- On your watch. A black Fenix 9 Pro with real screens captured from
+         the app drawn into its dial: the run screen ticking through twelve
+         seconds, then the lap popup, a station and the result. The watch
+         stays in view while the four lines beside it scroll past, and the
+         line nearest the middle of the window chooses the screen. Copy on the
+         left, watch on the right, so it alternates with Race Plan below. -->
+    <section class="race-feature" id="on-your-watch" aria-labelledby="race-title">
+      <div class="race-grid">
+        <header class="race-feature__header">
+          <p class="plan-feature__eyebrow">New in 5.3.1</p>
+          <h2 id="race-title" class="plan-feature__title">On your watch</h2>
+          <p class="plan-feature__lede">Every screen redrawn for a glance at race pace: bigger numbers,
+            one place for each thing, and your plan always in sight.</p>
+        </header>
+
+        <div class="race-media">
+          <div class="race-card">
+            <img src="./assets/hero/still.jpg" width="1024" height="1024" loading="lazy" decoding="async"
+                 alt="ROXZONE on a Garmin fenix: Run 2 with live pace 4:41, timer 2:25, 0:06 ahead of plan and heart rate 152">
+            <canvas id="race-canvas" class="race-canvas" aria-hidden="true"></canvas>
+            <!-- Callouts as on the store posters: a hairline from a number to
+                 its name. Positions are percentages of the square. -->
+            <div class="race-anno" aria-hidden="true">
+              <span class="anno anno--l s0 is-on" style="--y:49.5%;--to:32%">Live pace</span>
+              <span class="anno anno--r s0 is-on" style="--y:57.6%;--to:64%">Ahead of plan</span>
+              <span class="anno anno--l s1" style="--y:38.3%;--to:35.5%">Lap time</span>
+              <span class="anno anno--r s1" style="--y:50.5%;--to:70%">vs your plan</span>
+              <span class="anno anno--l s2" style="--y:48%;--to:25.5%">Station time</span>
+              <span class="anno anno--r s2" style="--y:69.3%;--to:60.5%">Heart rate zone</span>
+              <span class="anno anno--l s3" style="--y:40.3%;--to:26.5%">Finish time</span>
+              <span class="anno anno--r s3" style="--y:68%;--to:68.5%">Share it</span>
+            </div>
+          </div>
+        </div>
+
+        <ol class="race-steps">
+          <li class="race-step is-on">
+            <span class="race-step__n notranslate" translate="no">01</span>
+            <div><h3>Live <em>pace</em></h3>
+            <p>Your pace beside the run's time, on every run. From your wrist indoors, from GPS outdoors.</p></div>
+          </li>
+          <li class="race-step">
+            <span class="race-step__n notranslate" translate="no">02</span>
+            <div><h3>Ahead or <em>behind</em></h3>
+            <p>Every lap gives its verdict against your Race Plan, transitions included.</p></div>
+          </li>
+          <li class="race-step">
+            <span class="race-step__n notranslate" translate="no">03</span>
+            <div><h3>Every <em>station</em></h3>
+            <p>Each station with its load and its own time. The ring fills toward your target.</p></div>
+          </li>
+          <li class="race-step">
+            <span class="race-step__n notranslate" translate="no">04</span>
+            <div><h3>Your <em>result</em></h3>
+            <p>Finish time, runs, stations and Roxzone the moment you stop. Press SELECT to share it.</p></div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
     <section class="plan-feature" aria-labelledby="plan-title">
       <div class="plan-grid">
         <header class="plan-feature__header">
@@ -1230,17 +1267,17 @@
     <p class="site-footer__copy">© 2026 Chan Digital. All rights reserved.</p>
   </footer>
   <script>
-    // The hero watch runs a race as the page scrolls. One picture of the
-    // watch with its screen off, and real screens captured from the app drawn
-    // into the dial on a canvas: the live run screen (twelve consecutive
-    // seconds, one a second), then the lap popup, a station and the result,
-    // one per scroll step. Nothing here is generated: every screen is the
-    // app's own drawing. The still underneath stays the page until the watch
-    // and the first screen have loaded.
+    // Scroll-scrubbed hero, image-sequence edition. The video version scrubbed
+    // by seeking, and a seek is demux+decode+present with 15-50ms of jitter -
+    // a ceiling no driver tuning removes. Drawing pre-decoded JPEG frames to a
+    // canvas is a plain GPU blit, so the scrub runs at display rate. It also
+    // fixes cold starts structurally: frames load progressively (frame 0 first,
+    // then a coarse ladder across the whole arc, then the rest), and the scrub
+    // draws the nearest loaded frame, so motion works within the first second
+    // and refines as files arrive instead of waiting on one big download.
     (function () {
       const canvas = document.getElementById("hero-scrub");
       const hero = document.querySelector(".hero");
-      const steps = document.getElementById("hero-steps");
       if (!canvas || !hero || !canvas.getContext) {
         return;
       }
@@ -1248,31 +1285,159 @@
       const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       const saveData = navigator.connection && navigator.connection.saveData;
       if (reducedMotion || saveData) {
+        canvas.remove();
         return;
       }
 
+      const N = 96;
+      const src = (i) => "./assets/frames/hero-" + String(i + 1).padStart(3, "0") + ".jpg";
+      const ctx = canvas.getContext("2d");
+      const frames = new Array(N).fill(null);
+      let target = 0;
+      let drawn = -1;
+      let raf = null;
+      let activated = false;
+
+      // Load ladder: frame 0, then every 8th for coarse full-arc coverage,
+      // then the gaps in order.
+      const order = [0];
+      for (let i = 8; i < N; i += 8) { order.push(i); }
+      for (let i = 0; i < N; i++) { if (i % 8 !== 0) { order.push(i); } }
+
+      let inFlight = 0;
+      function pump() {
+        while (inFlight < 6 && order.length > 0) {
+          const idx = order.shift();
+          if (frames[idx]) { continue; }
+          const img = new Image();
+          img.decoding = "async";
+          inFlight += 1;
+          img.onload = function () {
+            inFlight -= 1;
+            const done = function () {
+              frames[idx] = img;
+              onFrameReady(idx);
+              pump();
+            };
+            if (img.decode) { img.decode().then(done, done); } else { done(); }
+          };
+          img.onerror = function () {
+            inFlight -= 1;
+            pump();
+          };
+          img.src = src(idx);
+        }
+      }
+
+      function nearestReady(idx) {
+        if (frames[idx]) { return idx; }
+        for (let d = 1; d < N; d++) {
+          if (idx - d >= 0 && frames[idx - d]) { return idx - d; }
+          if (idx + d < N && frames[idx + d]) { return idx + d; }
+        }
+        return -1;
+      }
+
+      function onFrameReady(idx) {
+        if (!activated && frames[0]) {
+          // The still underneath only fades once a real frame can be drawn.
+          activated = true;
+          hero.classList.add("hero--video");
+        }
+        if (activated && nearestReady(target) === idx) {
+          schedule();
+        }
+      }
+
+      function scrollProgress() {
+        const rect = canvas.parentElement.getBoundingClientRect();
+        const cardBottom = rect.top + window.scrollY + rect.height;
+        const span = Math.max(cardBottom - window.innerHeight * 0.25, 200);
+        return Math.min(Math.max(window.scrollY / span, 0), 1);
+      }
+
+      function resizeBacking() {
+        const rect = canvas.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, rect.width < 600 ? 3 : 2);
+        const w = Math.max(1, Math.round(rect.width * dpr));
+        const h = Math.max(1, Math.round(rect.height * dpr));
+        if (canvas.width !== w || canvas.height !== h) {
+          canvas.width = w;
+          canvas.height = h;
+          drawn = -1;
+        }
+      }
+
+      function draw() {
+        raf = null;
+        const idx = nearestReady(target);
+        if (idx < 0) { return; }
+        resizeBacking();
+        if (idx === drawn) { return; }
+        drawn = idx;
+        const img = frames[idx];
+        const cw = canvas.width;
+        const ch = canvas.height;
+        // object-fit: contain, centered
+        const s = Math.min(cw / img.naturalWidth, ch / img.naturalHeight);
+        const dw = img.naturalWidth * s;
+        const dh = img.naturalHeight * s;
+        ctx.clearRect(0, 0, cw, ch);
+        ctx.drawImage(img, (cw - dw) / 2, (ch - dh) / 2, dw, dh);
+      }
+
+      function schedule() {
+        if (!raf) { raf = requestAnimationFrame(draw); }
+      }
+
+      function onScroll() {
+        const p = scrollProgress();
+        // Same scroll value also drives the CSS dolly-in; how far it travels is
+        // a per-breakpoint decision left to the stylesheet.
+        hero.style.setProperty("--scrub", p.toFixed(4));
+        target = Math.min(N - 1, Math.max(0, Math.round(p * (N - 1))));
+        schedule();
+      }
+
+      window.addEventListener("scroll", onScroll, {passive: true});
+      window.addEventListener("resize", function () {
+        drawn = -1;
+        onScroll();
+      }, {passive: true});
+      pump();
+      onScroll();
+    })();
+
+    // On your watch: one picture of the watch with its screen off, and real
+    // screens captured from the app drawn into the dial on a canvas. The run
+    // screen ticks through twelve consecutive seconds; the lap popup, a
+    // station and the result follow as the four lines beside the watch scroll
+    // past (the line nearest the reading line chooses), or on a click.
+    // Nothing loads until the section is near; reduced motion and save-data
+    // keep the still picture and all four lines lit.
+    (function () {
+      const section = document.getElementById("on-your-watch");
+      const canvas = document.getElementById("race-canvas");
+      if (!section || !canvas || !canvas.getContext) { return; }
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const saveData = navigator.connection && navigator.connection.saveData;
+      if (reducedMotion || saveData) { return; }
+
       const BASE = "./assets/hero/";
       const RUN_N = 12;
-      // Dial centre and radius inside the 1024 px watch picture.
-      const DIAL = {x: 512, y: 512, r: 260};
+      const DIAL = {x: 512, y: 512, r: 260};   // in the 1024 px watch picture
       const FADE_MS = 220;
       const ctx = canvas.getContext("2d");
-      const caps = steps ? steps.querySelectorAll(".hero-steps__cap") : [];
-      const annos = document.querySelectorAll("#hero-anno .anno");
-      const count = document.getElementById("hero-count");
+      const steps = section.querySelectorAll(".race-step");
+      const annos = section.querySelectorAll(".anno");
+      const media = section.querySelector(".race-media");
+      const KEYS = ["run", "popup", "station", "summary"];
 
       let watch = null;
       const run = new Array(RUN_N).fill(null);
       const stills = {popup: null, station: null, summary: null};
-      const STEP_KEYS = ["run", "popup", "station", "summary"];
-
-      let step = 0;          // where scrolling has put us
-      let shown = null;      // image now on the dial
-      let prev = null;       // image fading out
-      let fadeStart = 0;
-      let runIdx = 0;
-      let raf = null;
-      let activated = false;
+      let step = 0, shown = null, prev = null, fadeStart = 0, runIdx = 0, raf = null;
+      let live = false, started = false, holdUntil = 0;
 
       function load(name, done) {
         const img = new Image();
@@ -1292,7 +1457,7 @@
           }
           return null;
         }
-        return stills[STEP_KEYS[s]];
+        return stills[KEYS[s]];
       }
 
       function show(img) {
@@ -1306,21 +1471,10 @@
       function setStep(s) {
         if (s !== step) {
           step = s;
-          for (let i = 0; i < caps.length; i++) { caps[i].classList.toggle("is-on", i === s); }
+          for (let i = 0; i < steps.length; i++) { steps[i].classList.toggle("is-on", i === s); }
           for (let i = 0; i < annos.length; i++) { annos[i].classList.toggle("is-on", annos[i].classList.contains("s" + s)); }
-          if (count) { count.textContent = "0" + (s + 1); }
-          if (!pinned()) { hero.style.setProperty("--race", ((s + 1) / 4).toFixed(3)); }
         }
         show(imageFor(step));
-      }
-
-      function activate() {
-        if (activated || !watch || !run[0]) { return; }
-        activated = true;
-        shown = run[0];
-        hero.classList.add("hero--video");
-        onScroll();
-        schedule();
       }
 
       function resizeBacking() {
@@ -1328,17 +1482,12 @@
         const dpr = Math.min(window.devicePixelRatio || 1, rect.width < 600 ? 3 : 2);
         const w = Math.max(1, Math.round(rect.width * dpr));
         const h = Math.max(1, Math.round(rect.height * dpr));
-        if (canvas.width !== w || canvas.height !== h) {
-          canvas.width = w;
-          canvas.height = h;
-        }
+        if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
       }
 
-      function dial(img, alpha, s, ox, oy) {
+      function dial(img, alpha, s) {
         if (!img || alpha <= 0) { return; }
-        const r = DIAL.r * s;
-        const cx = ox + DIAL.x * s;
-        const cy = oy + DIAL.y * s;
+        const r = DIAL.r * s, cx = DIAL.x * s, cy = DIAL.y * s;
         ctx.save();
         ctx.globalAlpha = alpha;
         ctx.beginPath();
@@ -1350,24 +1499,19 @@
 
       function draw(now) {
         raf = null;
-        if (!activated) { return; }
+        if (!live) { return; }
         resizeBacking();
-        const cw = canvas.width;
-        const ch = canvas.height;
-        // object-fit: contain, centred
-        const s = Math.min(cw / watch.naturalWidth, ch / watch.naturalHeight);
-        const ox = (cw - watch.naturalWidth * s) / 2;
-        const oy = (ch - watch.naturalHeight * s) / 2;
-        ctx.clearRect(0, 0, cw, ch);
-        ctx.drawImage(watch, ox, oy, watch.naturalWidth * s, watch.naturalHeight * s);
+        const s = canvas.width / watch.naturalWidth;   // the card is square
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(watch, 0, 0, canvas.width, canvas.height);
         const t = prev ? Math.min(1, ((now || performance.now()) - fadeStart) / FADE_MS) : 1;
         if (t < 1) {
-          dial(prev, 1, s, ox, oy);
-          dial(shown, t, s, ox, oy);
+          dial(prev, 1, s);
+          dial(shown, t, s);
           schedule();
         } else {
           prev = null;
-          dial(shown, 1, s, ox, oy);
+          dial(shown, 1, s);
         }
       }
 
@@ -1375,86 +1519,85 @@
         if (!raf) { raf = requestAnimationFrame(draw); }
       }
 
-      // 0 at the top of the page, 1 at the end of the race. On phones the
-      // watch is pinned while the text below it scrolls past (.hero__media in
-      // the stylesheet), so the race runs over exactly that pinned stretch and
-      // the result is on show before the watch lets go. Side by side with the
-      // text (wide windows) nothing is pinned: there it ends when the hero's
-      // lower edge has climbed to 30% of the window.
-      const media = hero.querySelector(".hero__media");
-      function scrollProgress() {
-        let span;
-        if (pinned()) {
-          span = hero.offsetHeight - media.offsetHeight;
-        } else {
-          const rect = hero.getBoundingClientRect();
-          span = rect.top + window.scrollY + rect.height - window.innerHeight * 0.3;
-        }
-        return Math.min(Math.max(window.scrollY / Math.max(span, 240), 0), 1);
-      }
-
-      function pinned() {
-        return !!media && getComputedStyle(media).position === "sticky";
-      }
-
-      const topbar = document.querySelector(".topbar");
+      // The reading line: the middle of the window where the watch sits
+      // beside the text, and the middle of what is left under the pinned
+      // watch where they are stacked.
       function onScroll() {
-        const p = scrollProgress();
-        hero.style.setProperty("--scrub", p.toFixed(4));
-        if (topbar) {
-          hero.style.setProperty("--pin-top", Math.max(0, Math.round(topbar.getBoundingClientRect().bottom)) + "px");
+        if (!live || performance.now() < holdUntil) { return; }
+        const rect = section.getBoundingClientRect();
+        if (rect.bottom < 0 || rect.top > window.innerHeight) { return; }
+        let line = window.innerHeight * 0.5;
+        const m = media.getBoundingClientRect();
+        if (getComputedStyle(media).position === "sticky" && m.width > window.innerWidth * 0.7) {
+          line = m.bottom + (window.innerHeight - m.bottom) * 0.4;
         }
-        // Scrolling drives the race only where the watch is pinned. Beside
-        // the text the hero is gone in one short scroll, so there the race
-        // plays by itself (below).
-        if (pinned()) {
-          hero.style.setProperty("--race", Math.max(0.04, p).toFixed(4));
-          setStep(p < 0.2 ? 0 : p < 0.45 ? 1 : p < 0.7 ? 2 : 3);
+        let best = 0, bestD = Infinity;
+        for (let i = 0; i < steps.length; i++) {
+          const r = steps[i].getBoundingClientRect();
+          const d = Math.abs((r.top + r.bottom) / 2 - line);
+          if (d < bestD) { bestD = d; best = i; }
         }
+        setStep(best);
       }
 
-      // Wide windows: the race plays on a timer while the watch is in view.
-      // The run screen gets the longest turn, so its seconds are seen ticking.
-      const HOLD_MS = [5200, 2600, 2600, 3400];
-      let nextAt = 0;
-      setInterval(function () {
-        if (!activated || pinned() || document.hidden) { nextAt = 0; return; }
-        const rect = canvas.getBoundingClientRect();
-        if (rect.bottom < 120 || rect.top > window.innerHeight - 120) { return; }
-        const now = performance.now();
-        if (!nextAt) { nextAt = now + HOLD_MS[step]; return; }
-        if (now >= nextAt) {
-          setStep((step + 1) % 4);
-          nextAt = now + HOLD_MS[step];
-        }
-      }, 200);
+      function go() {
+        if (live || !watch || !run[0]) { return; }
+        live = true;
+        shown = run[0];
+        section.classList.add("race--live");
+        onScroll();
+        schedule();
+      }
 
-      // The run screen is alive: a new second every second, while it is the
-      // step on show and the tab is in front.
+      function start() {
+        if (started) { return; }
+        started = true;
+        load("watch.jpg", function (img) { watch = img; go(); });
+        load("run-01.webp", function (img) {
+          run[0] = img;
+          go();
+          ["popup", "station", "summary"].forEach(function (k) {
+            load(k + ".webp", function (im) { stills[k] = im; if (live) { setStep(step); } });
+          });
+          for (let i = 1; i < RUN_N; i++) {
+            (function (n) {
+              load("run-" + String(n + 1).padStart(2, "0") + ".webp", function (im) { run[n] = im; });
+            })(i);
+          }
+        });
+      }
+
+      // The run screen is alive: a new second every second while it shows.
       setInterval(function () {
-        if (!activated || step !== 0 || document.hidden) { return; }
+        if (!live || step !== 0 || document.hidden) { return; }
+        const r = canvas.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > window.innerHeight) { return; }
         runIdx = (runIdx + 1) % RUN_N;
         show(imageFor(0));
       }, 1000);
 
+      // A click on a line shows its screen, and scrolling takes over again
+      // after a moment.
+      for (let i = 0; i < steps.length; i++) {
+        (function (n) {
+          steps[n].addEventListener("click", function () {
+            holdUntil = performance.now() + 1500;
+            if (live) { setStep(n); }
+          });
+        })(i);
+      }
+
       window.addEventListener("scroll", onScroll, {passive: true});
       window.addEventListener("resize", function () { onScroll(); schedule(); }, {passive: true});
 
-      load("watch.jpg", function (img) { watch = img; activate(); });
-      load("run-01.webp", function (img) {
-        run[0] = img;
-        activate();
-        // The rest only after the first picture is up: the three other steps
-        // first, then the remaining seconds of the run.
-        ["popup", "station", "summary"].forEach(function (k) {
-          load(k + ".webp", function (im) { stills[k] = im; if (activated) { setStep(step); } });
-        });
-        for (let i = 1; i < RUN_N; i++) {
-          (function (n) {
-            load("run-" + String(n + 1).padStart(2, "0") + ".webp", function (im) { run[n] = im; });
-          })(i);
-        }
-      });
+      if ("IntersectionObserver" in window) {
+        const io = new IntersectionObserver(function (entries) {
+          if (entries.some(function (e) { return e.isIntersecting; })) { io.disconnect(); start(); }
+        }, {rootMargin: "150% 0px"});
+        io.observe(section);
+      } else {
+        start();
+      }
     })();
 
     // Scroll-scrubbed Social Share mockup, same machinery as the hero: JPEG
