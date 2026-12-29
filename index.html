@@ -44,7 +44,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=94">
+  <link rel="stylesheet" href="./styles.css?v=95">
   <link rel="stylesheet" href="./blog.css?v=1">
 
   <script>
@@ -465,22 +465,22 @@
         <ol class="race-steps">
           <li class="race-step is-on">
             <span class="race-step__n notranslate" translate="no">01</span>
-            <div><h3>Live <em>pace</em></h3>
+            <div><h3 class="notranslate" translate="no" data-rw="h1">Live <em>pace</em></h3>
             <p>Your pace beside the run's time, on every run. From your wrist indoors, from GPS outdoors.</p></div>
           </li>
           <li class="race-step">
             <span class="race-step__n notranslate" translate="no">02</span>
-            <div><h3>Ahead or <em>behind</em></h3>
+            <div><h3 class="notranslate" translate="no" data-rw="h2">Ahead or <em>behind</em></h3>
             <p>Every lap gives its verdict against your Race Plan, transitions included.</p></div>
           </li>
           <li class="race-step">
             <span class="race-step__n notranslate" translate="no">03</span>
-            <div><h3>Every <em>station</em></h3>
-            <p>Each station with its load and its own time. The ring fills toward your target.</p></div>
+            <div><h3 class="notranslate" translate="no" data-rw="h3">Every <em>station</em></h3>
+            <p>Each station with its weight and its own time. The ring fills toward your target.</p></div>
           </li>
           <li class="race-step">
             <span class="race-step__n notranslate" translate="no">04</span>
-            <div><h3>Your <em>result</em></h3>
+            <div><h3 class="notranslate" translate="no" data-rw="h4">Your <em>result</em></h3>
             <p>Finish time, runs, stations and Roxzone the moment you stop. Press SELECT to share it.</p></div>
           </li>
         </ol>
@@ -494,14 +494,14 @@
             <!-- Callouts as on the store posters: a hairline from a number to
                  its name. Positions are percentages of the square. -->
             <div class="race-anno" aria-hidden="true">
-              <span class="anno anno--l s0 is-on" style="--y:49.5%;--to:32%">Live pace</span>
-              <span class="anno anno--r s0 is-on" style="--y:57.6%;--to:64%">Ahead of plan</span>
-              <span class="anno anno--l s1" style="--y:38.3%;--to:35.5%">Lap time</span>
-              <span class="anno anno--r s1" style="--y:50.5%;--to:70%">vs your plan</span>
-              <span class="anno anno--l s2" style="--y:48%;--to:25.5%">Station time</span>
-              <span class="anno anno--r s2" style="--y:69.3%;--to:60.5%">Heart rate zone</span>
-              <span class="anno anno--l s3" style="--y:40.3%;--to:26.5%">Finish time</span>
-              <span class="anno anno--r s3" style="--y:68%;--to:68.5%">Share it</span>
+              <span class="anno anno--l s0 is-on notranslate" translate="no" data-rw="c1" style="--y:49.5%;--to:32%">Live pace</span>
+              <span class="anno anno--r s0 is-on notranslate" translate="no" data-rw="c2" style="--y:57.6%;--to:64%">Ahead of plan</span>
+              <span class="anno anno--l s1 notranslate" translate="no" data-rw="c3" style="--y:38.3%;--to:35.5%">Lap time</span>
+              <span class="anno anno--r s1 notranslate" translate="no" data-rw="c4" style="--y:50.5%;--to:70%">vs your plan</span>
+              <span class="anno anno--l s2 notranslate" translate="no" data-rw="c5" style="--y:48%;--to:25.5%">Station time</span>
+              <span class="anno anno--r s2 notranslate" translate="no" data-rw="c6" style="--y:69.3%;--to:60.5%">Heart rate zone</span>
+              <span class="anno anno--l s3 notranslate" translate="no" data-rw="c7" style="--y:40.3%;--to:26.5%">Finish time</span>
+              <span class="anno anno--r s3 notranslate" translate="no" data-rw="c8" style="--y:68%;--to:68.5%">Share it</span>
             </div>
           </div>
         </div>
@@ -1408,6 +1408,34 @@
       }, {passive: true});
       pump();
       onScroll();
+    })();
+
+    // On your watch, the short lines. Left to the translation widget these
+    // came out wrong ("Live pace" as pace of life, "Every station" as a
+    // railway station) and the callouts stayed English, so the four
+    // headlines and the eight callouts carry their own wording in every
+    // language of the site. They are notranslate nodes with data-rw; this
+    // writes the chosen language's line in, on load and when a language is
+    // picked (i18n.js stores the choice first). English is the markup itself.
+    (function () {
+      var RW = {"h1":{"de":"Live-<em>Pace</em>","es":"Ritmo <em>en vivo</em>","fr":"Allure <em>en direct</em>","it":"Passo <em>in tempo reale</em>","pt-PT":"Ritmo <em>em direto</em>","pt-BR":"Ritmo <em>ao vivo</em>","nl":"Live <em>tempo</em>","sv":"Tempo <em>live</em>","no":"Tempo <em>live</em>","da":"Tempo <em>live</em>","fi":"Vauhti <em>reaaliajassa</em>","pl":"Tempo <em>na żywo</em>","cs":"Tempo <em>živě</em>","sk":"Tempo <em>naživo</em>","sl":"Tempo <em>v živo</em>","hr":"Tempo <em>uživo</em>","hu":"Élő <em>tempó</em>","el":"Ρυθμός <em>ζωντανά</em>","ru":"Темп <em>в реальном времени</em>","he":"קצב <em>חי</em>","id":"Pace <em>langsung</em>","ms":"Pace <em>langsung</em>","ja":"リアルタイムの<em>ペース</em>","ko":"실시간 <em>페이스</em>","th":"เพซ<em>แบบเรียลไทม์</em>","zh-CN":"实时<em>配速</em>","zh-TW":"即時<em>配速</em>"},"h2":{"de":"Vor oder <em>hinter Plan</em>","es":"Por delante o <em>por detrás</em>","fr":"En avance ou <em>en retard</em>","it":"In anticipo o <em>in ritardo</em>","pt-PT":"À frente ou <em>atrás</em>","pt-BR":"À frente ou <em>atrás</em>","nl":"Voor of <em>achter</em>","sv":"Före eller <em>efter</em>","no":"Foran eller <em>bak</em>","da":"Foran eller <em>bagud</em>","fi":"Edellä vai <em>jäljessä</em>","pl":"Przed planem czy <em>za nim</em>","cs":"Náskok, nebo <em>ztráta</em>","sk":"Náskok alebo <em>strata</em>","sl":"Prednost ali <em>zaostanek</em>","hr":"Ispred ili <em>iza</em>","hu":"Előny vagy <em>hátrány</em>","el":"Μπροστά ή <em>πίσω</em>","ru":"Впереди или <em>позади</em>","he":"מקדים או <em>מאחר</em>","id":"Unggul atau <em>tertinggal</em>","ms":"Mendahului atau <em>ketinggalan</em>","ja":"先行か<em>遅れ</em>か","ko":"앞서거나 <em>뒤처지거나</em>","th":"นำหรือ<em>ตามหลัง</em>","zh-CN":"领先还是<em>落后</em>","zh-TW":"領先還是<em>落後</em>"},"h3":{"de":"Jede <em>Station</em>","es":"Cada <em>estación</em>","fr":"Chaque <em>station</em>","it":"Ogni <em>stazione</em>","pt-PT":"Cada <em>estação</em>","pt-BR":"Cada <em>estação</em>","nl":"Elk <em>station</em>","sv":"Varje <em>station</em>","no":"Hver <em>stasjon</em>","da":"Hver <em>station</em>","fi":"Jokainen <em>asema</em>","pl":"Każda <em>stacja</em>","cs":"Každá <em>stanice</em>","sk":"Každá <em>stanica</em>","sl":"Vsaka <em>postaja</em>","hr":"Svaka <em>stanica</em>","hu":"Minden <em>állomás</em>","el":"Κάθε <em>σταθμός</em>","ru":"Каждая <em>станция</em>","he":"כל <em>תחנה</em>","id":"Setiap <em>stasiun</em>","ms":"Setiap <em>stesen</em>","ja":"すべての<em>ステーション</em>","ko":"모든 <em>스테이션</em>","th":"ทุก<em>สถานี</em>","zh-CN":"每个<em>站点</em>","zh-TW":"每個<em>站點</em>"},"h4":{"de":"Dein <em>Ergebnis</em>","es":"Tu <em>resultado</em>","fr":"Ton <em>résultat</em>","it":"Il tuo <em>risultato</em>","pt-PT":"O teu <em>resultado</em>","pt-BR":"Seu <em>resultado</em>","nl":"Jouw <em>resultaat</em>","sv":"Ditt <em>resultat</em>","no":"Ditt <em>resultat</em>","da":"Dit <em>resultat</em>","fi":"Sinun <em>tuloksesi</em>","pl":"Twój <em>wynik</em>","cs":"Tvůj <em>výsledek</em>","sk":"Tvoj <em>výsledok</em>","sl":"Tvoj <em>rezultat</em>","hr":"Tvoj <em>rezultat</em>","hu":"Az <em>eredményed</em>","el":"Το <em>αποτέλεσμά σου</em>","ru":"Твой <em>результат</em>","he":"ה<em>תוצאה</em> שלך","id":"<em>Hasil</em> Anda","ms":"<em>Keputusan</em> anda","ja":"あなたの<em>リザルト</em>","ko":"나의 <em>결과</em>","th":"<em>ผลลัพธ์</em>ของคุณ","zh-CN":"你的<em>成绩</em>","zh-TW":"你的<em>成績</em>"},"c2":{"de":"Vor dem Plan","es":"Por delante del plan","fr":"En avance sur le plan","it":"In anticipo sul piano","pt-PT":"À frente do plano","pt-BR":"À frente do plano","nl":"Voor op schema","sv":"Före planen","no":"Foran planen","da":"Foran planen","fi":"Edellä suunnitelmaa","pl":"Przed planem","cs":"Náskok na plán","sk":"Náskok na plán","sl":"Pred načrtom","hr":"Ispred plana","hu":"A terv előtt","el":"Μπροστά από το πλάνο","ru":"С опережением плана","he":"לפני התוכנית","id":"Unggul dari rencana","ms":"Mendahului pelan","ja":"プランより先行","ko":"계획보다 앞섬","th":"นำหน้าแผน","zh-CN":"领先计划","zh-TW":"領先計畫"},"c3":{"de":"Rundenzeit","es":"Tiempo de vuelta","fr":"Temps au tour","it":"Tempo sul giro","pt-PT":"Tempo da volta","pt-BR":"Tempo da volta","nl":"Rondetijd","sv":"Varvtid","no":"Rundetid","da":"Omgangstid","fi":"Kierrosaika","pl":"Czas okrążenia","cs":"Čas kola","sk":"Čas kola","sl":"Čas kroga","hr":"Vrijeme kruga","hu":"Köridő","el":"Χρόνος γύρου","ru":"Время круга","he":"זמן הקפה","id":"Waktu lap","ms":"Masa pusingan","ja":"ラップタイム","ko":"랩 타임","th":"เวลาต่อรอบ","zh-CN":"单圈时间","zh-TW":"單圈時間"},"c4":{"de":"zu deinem Plan","es":"frente a tu plan","fr":"par rapport au plan","it":"rispetto al piano","pt-PT":"face ao teu plano","pt-BR":"em relação ao plano","nl":"t.o.v. je plan","sv":"mot din plan","no":"mot planen din","da":"mod din plan","fi":"suunnitelmaasi nähden","pl":"względem planu","cs":"oproti plánu","sk":"oproti plánu","sl":"glede na načrt","hr":"u odnosu na plan","hu":"a tervedhez képest","el":"σε σχέση με το πλάνο","ru":"относительно плана","he":"מול התוכנית שלך","id":"dibanding rencana","ms":"berbanding pelan","ja":"プランとの差","ko":"계획 대비","th":"เทียบกับแผน","zh-CN":"对比计划","zh-TW":"對比計畫"},"c5":{"de":"Stationszeit","es":"Tiempo de estación","fr":"Temps de station","it":"Tempo stazione","pt-PT":"Tempo da estação","pt-BR":"Tempo da estação","nl":"Stationstijd","sv":"Stationstid","no":"Stasjonstid","da":"Stationstid","fi":"Aseman aika","pl":"Czas stacji","cs":"Čas stanice","sk":"Čas stanice","sl":"Čas postaje","hr":"Vrijeme stanice","hu":"Állomásidő","el":"Χρόνος σταθμού","ru":"Время станции","he":"זמן תחנה","id":"Waktu stasiun","ms":"Masa stesen","ja":"ステーションタイム","ko":"스테이션 시간","th":"เวลาสถานี","zh-CN":"站点用时","zh-TW":"站點用時"},"c6":{"de":"Herzfrequenzzone","es":"Zona de frecuencia cardíaca","fr":"Zone de fréquence cardiaque","it":"Zona di frequenza cardiaca","pt-PT":"Zona de frequência cardíaca","pt-BR":"Zona de frequência cardíaca","nl":"Hartslagzone","sv":"Pulszon","no":"Pulssone","da":"Pulszone","fi":"Sykealue","pl":"Strefa tętna","cs":"Tepová zóna","sk":"Tepová zóna","sl":"Območje srčnega utripa","hr":"Zona pulsa","hu":"Pulzuszóna","el":"Ζώνη καρδιακών παλμών","ru":"Пульсовая зона","he":"אזור דופק","id":"Zona detak jantung","ms":"Zon kadar jantung","ja":"心拍ゾーン","ko":"심박 구간","th":"โซนอัตราการเต้นหัวใจ","zh-CN":"心率区间","zh-TW":"心率區間"},"c7":{"de":"Zielzeit","es":"Tiempo final","fr":"Temps final","it":"Tempo finale","pt-PT":"Tempo final","pt-BR":"Tempo final","nl":"Eindtijd","sv":"Sluttid","no":"Sluttid","da":"Sluttid","fi":"Loppuaika","pl":"Czas końcowy","cs":"Výsledný čas","sk":"Výsledný čas","sl":"Končni čas","hr":"Završno vrijeme","hu":"Végső idő","el":"Τελικός χρόνος","ru":"Итоговое время","he":"זמן סיום","id":"Waktu finis","ms":"Masa tamat","ja":"フィニッシュタイム","ko":"완주 시간","th":"เวลาเข้าเส้นชัย","zh-CN":"完赛时间","zh-TW":"完賽時間"},"c8":{"de":"Teilen","es":"Compartir","fr":"Partager","it":"Condividi","pt-PT":"Partilhar","pt-BR":"Compartilhar","nl":"Delen","sv":"Dela","no":"Del","da":"Del","fi":"Jaa","pl":"Udostępnij","cs":"Sdílet","sk":"Zdieľať","sl":"Deli","hr":"Podijeli","hu":"Megosztás","el":"Κοινοποίηση","ru":"Поделиться","he":"שיתוף","id":"Bagikan","ms":"Kongsi","ja":"シェア","ko":"공유","th":"แชร์","zh-CN":"分享","zh-TW":"分享"},"c1":{"de":"Live-Pace","es":"Ritmo en vivo","fr":"Allure en direct","it":"Passo in tempo reale","pt-PT":"Ritmo em direto","pt-BR":"Ritmo ao vivo","nl":"Live tempo","sv":"Tempo live","no":"Tempo live","da":"Tempo live","fi":"Vauhti reaaliajassa","pl":"Tempo na żywo","cs":"Tempo živě","sk":"Tempo naživo","sl":"Tempo v živo","hr":"Tempo uživo","hu":"Élő tempó","el":"Ρυθμός ζωντανά","ru":"Темп в реальном времени","he":"קצב חי","id":"Pace langsung","ms":"Pace langsung","ja":"リアルタイムのペース","ko":"실시간 페이스","th":"เพซแบบเรียลไทม์","zh-CN":"实时配速","zh-TW":"即時配速"}};
+      function lang() {
+        try { return localStorage.getItem("roxzone-lang") || "en"; } catch (e) { return "en"; }
+      }
+      function apply() {
+        var code = lang(), els = document.querySelectorAll("[data-rw]");
+        for (var i = 0; i < els.length; i++) {
+          var el = els[i];
+          if (el.__en === undefined) { el.__en = el.innerHTML; }
+          var w = (RW[el.getAttribute("data-rw")] || {})[code] || el.__en;
+          if (el.innerHTML !== w) { el.innerHTML = w; }
+        }
+      }
+      apply();
+      document.addEventListener("click", function (e) {
+        var pill = e.target.closest && e.target.closest(".lang-pill");
+        if (pill) { setTimeout(apply, 0); }
+      });
     })();
 
     // On your watch: one picture of the watch with its screen off, and real

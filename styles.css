@@ -3976,13 +3976,15 @@ font[style*="background-color"] {
     top: var(--y);
     box-sizing: border-box;
     padding-bottom: 4px;
-    margin-top: -1.35em;
+    /* The hairline is the box's lower edge, at --y; a longer name in another
+       language wraps and grows upward from it. */
+    transform: translateY(-100%);
     font-size: clamp(0.66rem, 1.05vw, 0.8rem);
     font-weight: 600;
-    line-height: 1.35;
+    line-height: 1.25;
     letter-spacing: 0.01em;
     color: var(--ink);
-    white-space: nowrap;
+    text-wrap: balance;
     border-bottom: 1px solid rgba(255, 255, 255, 0.55);
     opacity: 0;
     transition: opacity 0.2s ease, clip-path 0.38s cubic-bezier(0.2, 0.7, 0.2, 1);
