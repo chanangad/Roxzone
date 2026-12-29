@@ -25,9 +25,11 @@ APPS = {
     "ROXZONE": "95ff2e3b-7417-4bcf-8ced-7e4b70113616",
     "LoopFace": "df1d472a-ffc8-4890-8820-12cee16da2db",
     "Beautiful Sugar": "97c10314-5a3b-45a6-b2d4-a07ae73fc9fe",
+    "Beautiful Pulse": "4204cf70-9c3d-4061-b0a6-56c998938a65",
     "Statesman": "4ebe3e5b-bfbb-4e7f-be3e-21a9cd2dd7d9",
     "Frolic": "6615a504-ffcb-4c29-a895-d39735b9c191",
     "Goal Rings": "6a554c05-30f4-4209-8659-3523cef1520a",
+    "Weather Hours": "d469d41c-453d-4485-b295-24f1650f0125",
     "FasTime": "13958c39-ae81-4137-af38-08d10a07a72e",
     "Padel Go": "3f718124-ae33-4086-a695-06ed70efd676",
     "Tennis Go": "c4e0d92b-5e7b-4dde-940d-0f54ebd69922",
@@ -42,7 +44,7 @@ APPS = {
 }
 # Just launched: their cards start without a score, and get one by themselves
 # at NEW_MIN_REVIEWS reviews. Until then they are skipped, not an error.
-NEW = {"Statesman"}
+NEW = {"Statesman", "Beautiful Pulse", "Weather Hours"}
 NEW_MIN_REVIEWS = 2
 
 args = [a for a in sys.argv[1:] if not a.startswith("--")]
