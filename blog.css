@@ -989,3 +989,383 @@
     }
     .post-matrix tbody th[scope="row"] { font-size: 0.85rem; padding-right: 0.3rem; }
 }
+
+/* ---- The Roxzone, animated -------------------------------------------- */
+
+/* One round of a HYROX for someone who has never seen one. A dot (the
+   athlete) leaves the running track through the IN arch, crosses the
+   Roxzone, does the workout station, crosses back and leaves through the
+   OUT arch. Under the map one plain sentence says what is happening, and
+   three bars fill while the athlete is in each zone, so the reader sees
+   that Roxzone time is the way in plus the way out.
+
+   CSS only, apart from a few lines in the post that hold it at the first
+   frame until it scrolls into view. One 16 s loop, one set of percentages:
+      0-14  run in       14-34  Roxzone in     34-58  station
+     58-78  Roxzone out  78-92  run out        92-100 rest, then again
+   The dot's distance at each mark is the path length up to that arch
+   (13.94, 37.08, 54.5 and 78.52% of the path).
+
+   Without motion (reduced-motion setting, or a browser with no motion
+   paths) the five sentences show as a numbered list and nothing moves. */
+.rox-anim {
+    margin: 1.8rem auto 2rem;
+    max-width: 27rem;
+    padding: 1.1rem 1.1rem 1rem;
+    border-radius: 1.2rem;
+    border: 1px solid var(--outline);
+    background: var(--surface-lowest);
+}
+
+.rox-anim svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+}
+
+.rox-anim__track { stroke: #a7c8ff; stroke-opacity: 0.45; }
+.rox-anim__zone { fill: #e4e2e1; fill-opacity: 0; }
+.rox-anim__station { fill: #ffb787; fill-opacity: 0.14; }
+.rox-anim__route { stroke: #e4e2e1; stroke-opacity: 0.3; }
+.rox-anim__arch { stroke: #e4e2e1; stroke-width: 5; stroke-linecap: round; }
+.rox-anim__gate text { fill: #e4e2e1; font-size: 16px; font-weight: 900; letter-spacing: 0.08em; }
+
+/* Without motion paths the dot would sit in the corner: keep it out. */
+.rox-anim__runner { display: none; }
+
+@supports (offset-path: path("M0 0 H1")) {
+    .rox-anim__runner {
+        display: block;
+        offset-path: path("M18 96 V140 H172 Q200 140 200 168 V180 V300 V318 Q200 346 228 346 H382 V250");
+        offset-rotate: 0deg;
+        offset-distance: 26%;
+        fill: #e4e2e1;
+        stroke: #0e0e0e;
+        stroke-width: 3;
+    }
+}
+
+/* The sentences. Scoped past .post__body ol and li, which set their own. */
+.post__body .rox-anim__steps {
+    margin: 1rem 0 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: rox-step;
+}
+
+.post__body .rox-anim__steps li {
+    position: relative;
+    margin: 0 0 0.5rem;
+    padding-left: 2.2rem;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: var(--ink);
+    counter-increment: rox-step;
+}
+
+.rox-anim__steps li::before {
+    content: counter(rox-step);
+    position: absolute;
+    left: 0;
+    top: 0.05rem;
+    width: 1.45rem;
+    height: 1.45rem;
+    border-radius: 50%;
+    background: #e4e2e1;
+    color: #131313;
+    font-size: 0.8rem;
+    font-weight: 900;
+    line-height: 1.45rem;
+    text-align: center;
+}
+
+/* The three clocks: a name, then its bar. */
+.post__body .rox-anim__clocks {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.7rem;
+    margin: 1rem 0 0;
+    padding: 0.9rem 0 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    list-style: none;
+}
+
+.post__body .rox-anim__clocks li {
+    margin: 0;
+    font-size: 0.74rem;
+    font-weight: 700;
+    line-height: 1.35;
+    color: var(--muted);
+}
+
+.rox-anim__bar {
+    display: block;
+    height: 8px;
+    margin-top: 0.4rem;
+    border-radius: 0 4px 4px 0;
+    background: rgba(255, 255, 255, 0.08);
+    overflow: hidden;
+}
+
+.rox-anim__fill {
+    display: block;
+    height: 100%;
+    border-radius: 0 4px 4px 0;
+    transform-origin: left center;
+    transform: scaleX(1);
+}
+
+.rox-anim__fill--run { background: #a7c8ff; }
+.rox-anim__fill--rox { background: #e4e2e1; }
+.rox-anim__fill--sta { background: #ffb787; }
+
+.rox-anim figcaption {
+    margin-top: 0.9rem;
+    font-size: 0.85rem;
+    line-height: 1.5;
+    color: #8f949e;
+    text-align: center;
+}
+
+/* Pause, for anyone who would rather it kept still. Shown only when it moves. */
+.rox-anim__pause { display: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+    @supports (offset-path: path("M0 0 H1")) {
+        .rox-anim__runner { animation: rox-move 16s linear infinite, rox-ink 16s linear infinite; }
+        .rox-anim__track { animation: rox-track 16s linear infinite; }
+        .rox-anim__zone { animation: rox-zone 16s linear infinite; }
+        .rox-anim__station { animation: rox-station 16s linear infinite; }
+        .rox-anim__fill--run { animation: rox-fill-run 16s linear infinite; }
+        .rox-anim__fill--rox { animation: rox-fill-rox 16s linear infinite; }
+        .rox-anim__fill--sta { animation: rox-fill-sta 16s linear infinite; }
+
+        /* One sentence at a time, all in the same place, so nothing below
+           it moves when the sentence changes. */
+        .post__body .rox-anim__steps { display: grid; }
+        .post__body .rox-anim__steps li {
+            grid-area: 1 / 1;
+            margin: 0;
+            opacity: 0;
+            animation: 16s linear infinite;
+        }
+        .rox-anim__steps li:nth-child(1) { animation-name: rox-say-1; }
+        .rox-anim__steps li:nth-child(2) { animation-name: rox-say-2; }
+        .rox-anim__steps li:nth-child(3) { animation-name: rox-say-3; }
+        .rox-anim__steps li:nth-child(4) { animation-name: rox-say-4; }
+        .rox-anim__steps li:nth-child(5) { animation-name: rox-say-5; }
+
+        .rox-anim { position: relative; }
+        .rox-anim__pause {
+            position: absolute;
+            top: 0.55rem;
+            right: 0.55rem;
+            display: grid;
+            place-items: center;
+            width: 2.75rem;
+            height: 2.75rem;
+            border-radius: 50%;
+            cursor: pointer;
+        }
+        .rox-anim__pause input {
+            position: absolute;
+            inset: 0;
+            margin: 0;
+            opacity: 0;
+            cursor: pointer;
+        }
+        /* Two bars while it plays, a triangle once paused. */
+        .rox-anim__pause span {
+            width: 0.7rem;
+            height: 0.8rem;
+            border-left: 0.24rem solid #8f949e;
+            border-right: 0.24rem solid #8f949e;
+        }
+        .rox-anim__pause input:checked + span {
+            width: 0;
+            height: 0;
+            border: 0.45rem solid transparent;
+            border-left: 0.75rem solid #e4e2e1;
+            border-right: 0;
+        }
+        .rox-anim__pause input:focus-visible + span { outline: 2px solid var(--primary); outline-offset: 6px; }
+
+        .rox-anim:has(.rox-anim__pause input:checked) *,
+        .rox-anim--wait * { animation-play-state: paused !important; }
+    }
+}
+
+@keyframes rox-move {
+    0% { offset-distance: 0%; opacity: 0; }
+    2% { opacity: 1; }
+    14% { offset-distance: 13.94%; }
+    34% { offset-distance: 37.08%; }
+    58% { offset-distance: 54.5%; }
+    78% { offset-distance: 78.52%; }
+    92% { offset-distance: 100%; opacity: 1; }
+    97%, 100% { offset-distance: 100%; opacity: 0; }
+}
+
+@keyframes rox-ink {
+    0%, 14% { fill: #a7c8ff; }
+    15%, 34% { fill: #e4e2e1; }
+    35%, 58% { fill: #ffb787; }
+    59%, 78% { fill: #e4e2e1; }
+    79%, 100% { fill: #a7c8ff; }
+}
+
+@keyframes rox-track {
+    0%, 14% { stroke-opacity: 1; }
+    16%, 76% { stroke-opacity: 0.45; }
+    78%, 92% { stroke-opacity: 1; }
+    96%, 100% { stroke-opacity: 0.45; }
+}
+
+@keyframes rox-zone {
+    0%, 13% { fill-opacity: 0; }
+    15%, 33% { fill-opacity: 0.14; }
+    35%, 57% { fill-opacity: 0.03; }
+    59%, 77% { fill-opacity: 0.14; }
+    79%, 100% { fill-opacity: 0; }
+}
+
+@keyframes rox-station {
+    0%, 33% { fill-opacity: 0.14; }
+    35%, 57% { fill-opacity: 0.45; }
+    59%, 100% { fill-opacity: 0.14; }
+}
+
+@keyframes rox-fill-run {
+    0% { transform: scaleX(0); opacity: 1; }
+    14%, 78% { transform: scaleX(0.5); }
+    92%, 97% { transform: scaleX(1); opacity: 1; }
+    100% { transform: scaleX(1); opacity: 0; }
+}
+
+@keyframes rox-fill-rox {
+    0%, 14% { transform: scaleX(0); opacity: 1; }
+    34%, 58% { transform: scaleX(0.5); }
+    78%, 97% { transform: scaleX(1); opacity: 1; }
+    100% { transform: scaleX(1); opacity: 0; }
+}
+
+@keyframes rox-fill-sta {
+    0%, 34% { transform: scaleX(0); opacity: 1; }
+    58%, 97% { transform: scaleX(1); opacity: 1; }
+    100% { transform: scaleX(1); opacity: 0; }
+}
+
+@keyframes rox-say-1 { 0%, 13% { opacity: 1; } 14%, 99% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes rox-say-2 { 0%, 13% { opacity: 0; } 14.5%, 33% { opacity: 1; } 34%, 100% { opacity: 0; } }
+@keyframes rox-say-3 { 0%, 33% { opacity: 0; } 34.5%, 57% { opacity: 1; } 58%, 100% { opacity: 0; } }
+@keyframes rox-say-4 { 0%, 57% { opacity: 0; } 58.5%, 77% { opacity: 1; } 78%, 100% { opacity: 0; } }
+@keyframes rox-say-5 { 0%, 77% { opacity: 0; } 78.5%, 98% { opacity: 1; } 100% { opacity: 0; } }
+
+@media (max-width: 560px) {
+    .rox-anim { padding: 0.9rem 0.8rem 0.9rem; border-radius: 1rem; }
+    .post__body .rox-anim__steps li { font-size: 0.92rem; }
+    .post__body .rox-anim__clocks { gap: 0.5rem; }
+    .post__body .rox-anim__clocks li { font-size: 0.7rem; }
+}
+
+/* A table of times: ranges stay on one line, and on a phone the type and
+   padding drop a size so four columns fit without scrolling. */
+.post-table--tight td span,
+.post-table--tight td:first-child { white-space: nowrap; }
+
+@media (max-width: 560px) {
+    .post-table--tight { font-size: 0.84rem; }
+    .post-table--tight th,
+    .post-table--tight td { padding: 0.5rem 0.45rem; }
+    .post-table--tight th { letter-spacing: 0.04em; font-size: 0.62rem; }
+}
+
+/* ---- Roxzone time by station ------------------------------------------ */
+
+/* A table that is also the chart: a station to a row, a thin bar and its
+   figure for the way in and for the way out. The bar's length is the
+   seconds as a share of 40 (set on the cell as --v, 0 to 1). Colours passed
+   the palette check on this page's surface (#131313). */
+.rox-bars {
+    width: 100%;
+    margin: 1.4rem 0 1.5rem;
+    border-collapse: collapse;
+    font-size: 0.93rem;
+}
+
+.rox-bars th,
+.rox-bars td {
+    padding: 0.5rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    text-align: left;
+    vertical-align: middle;
+}
+
+.rox-bars thead th {
+    padding-bottom: 0.6rem;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #8f949e;
+}
+
+.rox-bars tbody th {
+    width: 34%;
+    padding-right: 0.6rem;
+    font-weight: 700;
+    color: var(--ink);
+}
+
+.rox-bars td { width: 33%; padding-right: 0.9rem; }
+.rox-bars td:last-child { padding-right: 0; }
+.rox-bars tbody tr:last-child th,
+.rox-bars tbody tr:last-child td { border-bottom: 0; }
+.rox-bars tbody tr:hover th,
+.rox-bars tbody tr:hover td { background: rgba(255, 255, 255, 0.035); }
+
+.rox-bars__key {
+    display: inline-block;
+    width: 0.7rem;
+    height: 0.7rem;
+    margin-right: 0.45rem;
+    border-radius: 2px;
+    vertical-align: -0.05rem;
+}
+
+.rox-bars__key--in,
+.rox-bars__in i { background: #5b9ff0; }
+.rox-bars__key--out,
+.rox-bars__out i { background: #de741a; }
+
+.rox-bars__cell {
+    display: grid;
+    grid-template-columns: 1fr 2.6rem;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.rox-bars__cell i {
+    display: block;
+    height: 10px;
+    width: calc(var(--v) * 100%);
+    border-radius: 0 4px 4px 0;
+}
+
+.rox-bars__cell b {
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink);
+    text-align: right;
+}
+
+.rox-bars__none { color: #8f949e; }
+
+@media (max-width: 560px) {
+    .rox-bars { font-size: 0.85rem; }
+    .rox-bars tbody th { width: 36%; }
+    .rox-bars td { padding-right: 0.5rem; }
+    .rox-bars__cell { grid-template-columns: 1fr 2.2rem; gap: 0.35rem; }
+    .rox-bars thead th { letter-spacing: 0.04em; font-size: 0.66rem; }
+}

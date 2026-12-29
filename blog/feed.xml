@@ -5,8 +5,16 @@
   <link href="https://roxzone.app/blog/feed.xml" rel="self"/>
   <link href="https://roxzone.app/blog/"/>
   <id>https://roxzone.app/blog/</id>
-  <updated>2026-12-11T08:00:00Z</updated>
+  <updated>2026-12-29T08:00:00Z</updated>
   <author><name>ROXZONE</name></author>
+  <entry>
+    <title>What is the Roxzone in HYROX?</title>
+    <link href="https://roxzone.app/blog/what-is-the-roxzone-hyrox/"/>
+    <id>https://roxzone.app/blog/what-is-the-roxzone-hyrox/</id>
+    <published>2026-12-29T08:00:00Z</published>
+    <updated>2026-12-29T08:00:00Z</updated>
+    <summary>The Roxzone is the area between the running track and the workout stations at a HYROX. What happens there, how long it takes and how to save time.</summary>
+  </entry>
   <entry>
     <title>The best HYROX apps for Garmin in 2027</title>
     <link href="https://roxzone.app/blog/best-hyrox-apps-for-garmin/"/>

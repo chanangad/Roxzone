@@ -40,7 +40,11 @@
   <!-- blog:start (tools/blog_build.py writes this block) -->
   <url>
     <loc>https://roxzone.app/blog/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://roxzone.app/blog/what-is-the-roxzone-hyrox/</loc>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
     <loc>https://roxzone.app/blog/best-hyrox-apps-for-garmin/</loc>
