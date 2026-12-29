@@ -40,6 +40,25 @@ function getLangMeta(code) {
   return LANGUAGES.find((l) => l.code === code) || LANGUAGES[0];
 }
 
+// Some articles are written in another language as well, each at its own
+// address (/de/blog/...). Such a page says so on <html data-native-lang>, and
+// both versions list each other in <link rel="alternate" hreflang>. On a page
+// in its own language Google Translate stays off; picking a language goes to
+// the page written in it, or to the English one, which Google can translate.
+const NATIVE_LANG = document.documentElement.getAttribute("data-native-lang") || "";
+
+function ownPage(code) {
+  const link = document.querySelector(`link[rel="alternate"][hreflang="${code}"]`);
+  if (!link) return "";
+  // The path only, so a local preview stays local.
+  const path = new URL(link.href, window.location.href).pathname;
+  return path === window.location.pathname ? "" : path;
+}
+
+function shownLang() {
+  return NATIVE_LANG || getStoredLang();
+}
+
 function isLang(code) {
   return Boolean(code) && LANGUAGES.some((l) => l.code === code);
 }
@@ -168,6 +187,16 @@ function detectLang() {
   }
 })();
 
+// A reader who already uses the site in a language this article is written in
+// gets that version instead of a machine translation of the English one. Only
+// from the English page, so nobody is ever sent back and forth.
+(function openOwnVersion() {
+  if (NATIVE_LANG) return;
+  const code = getStoredLang();
+  const path = code === "en" ? "" : ownPage(code);
+  if (path) window.location.replace(path + window.location.search + window.location.hash);
+})();
+
 function findGoogleSelect() {
   return document.querySelector("select.goog-te-combo");
 }
@@ -232,6 +261,12 @@ function clearGoogleTranslateCookie() {
 function setLang(code) {
   const previous = getStoredLang();
   storeLang(code);
+  const path = ownPage(code) || (NATIVE_LANG ? ownPage("en") || "/" : "");
+  if (path) {
+    if (code === "en") clearGoogleTranslateCookie();
+    window.location.assign(path);
+    return;
+  }
   updatePickerSelection(code);
   if (code === "en" && previous !== "en") {
     // Google's TranslateElement sets a googtrans cookie on change events,
@@ -275,7 +310,7 @@ function buildLangPicker() {
   const root = document.querySelector("[data-lang-picker]");
   if (!root) return;
 
-  const current = getStoredLang();
+  const current = shownLang();
   const currentMeta = getLangMeta(current);
 
   const button = document.createElement("button");
@@ -313,7 +348,7 @@ function buildLangPicker() {
     pill.addEventListener("click", () => {
       panel.hidden = true;
       button.setAttribute("aria-expanded", "false");
-      if (code === getStoredLang()) return;
+      if (code === shownLang()) return;
       setLang(code);
     });
     panel.appendChild(pill);
@@ -412,5 +447,5 @@ function guardTitleBrand() {
 document.addEventListener("DOMContentLoaded", () => {
   guardTitleBrand();
   buildLangPicker();
-  injectGoogleTranslate();
+  if (!NATIVE_LANG) injectGoogleTranslate();
 });

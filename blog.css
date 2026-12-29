@@ -1091,7 +1091,11 @@
     list-style: none;
 }
 
+/* The bars line up at the bottom when one label wraps and another does not. */
 .post__body .rox-anim__clocks li {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
     margin: 0;
     font-size: 0.74rem;
     font-weight: 700;

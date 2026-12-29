@@ -67,21 +67,30 @@
   // Absolute, so it works from any folder (blog posts sit two deep).
   var privacyHref = "/privacy/#advertising";
 
+  // Pages written in another language (data-native-lang, see i18n.js) have no
+  // Google pass to translate the banner, so they bring their own words.
+  var WORDS = {
+    en: { label: "Cookie choice", text: "We use cookies to measure our advertising and improve the site.",
+          policy: "Privacy Policy", no: "Decline", yes: "Accept" },
+    de: { label: "Cookie-Auswahl", text: "Wir verwenden Cookies, um unsere Werbung zu messen und die Website zu verbessern.",
+          policy: "Datenschutz", no: "Ablehnen", yes: "Akzeptieren" }
+  };
+
   function showBanner(mode) {
     if (document.getElementById("rz-consent")) { return; }
+    var w = WORDS[document.documentElement.getAttribute("data-native-lang")] || WORDS.en;
     var el = document.createElement("div");
     el.id = "rz-consent";
     el.className = "consent";
     el.setAttribute("role", "dialog");
-    el.setAttribute("aria-label", "Cookie choice");
+    el.setAttribute("aria-label", w.label);
     // Deliberately the sentence every site uses: accurate, and nothing to
     // stop and read. The full explanation lives in the privacy policy.
-    var text = "We use cookies to measure our advertising and improve the site.";
     el.innerHTML =
-      '<p class="consent__text">' + text + ' <a href="' + privacyHref + '">Privacy Policy</a></p>' +
+      '<p class="consent__text">' + w.text + ' <a href="' + privacyHref + '">' + w.policy + '</a></p>' +
       '<div class="consent__acts">' +
-      '<button type="button" class="consent__btn" data-choice="denied">Decline</button>' +
-      '<button type="button" class="consent__btn consent__btn--yes" data-choice="granted">Accept</button>' +
+      '<button type="button" class="consent__btn" data-choice="denied">' + w.no + '</button>' +
+      '<button type="button" class="consent__btn consent__btn--yes" data-choice="granted">' + w.yes + '</button>' +
       '</div>';
     el.addEventListener("click", function (e) {
       var b = e.target.closest("[data-choice]");
