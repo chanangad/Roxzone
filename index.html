@@ -44,7 +44,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=92">
+  <link rel="stylesheet" href="./styles.css?v=93">
   <link rel="stylesheet" href="./blog.css?v=1">
 
   <script>
@@ -488,7 +488,7 @@
 
         <div class="race-media">
           <div class="race-card">
-            <img src="./assets/hero/still.jpg" width="1024" height="1024" loading="lazy" decoding="async"
+            <img src="./assets/hero/still.webp" width="1024" height="1024" loading="lazy" decoding="async"
                  alt="ROXZONE on a Garmin fenix: Run 2 with live pace 4:41, timer 2:25, 0:06 ahead of plan and heart rate 152">
             <canvas id="race-canvas" class="race-canvas" aria-hidden="true"></canvas>
             <!-- Callouts as on the store posters: a hairline from a number to
@@ -1567,7 +1567,7 @@
       function start() {
         if (started) { return; }
         started = true;
-        load("watch.jpg", function (img) { watch = img; go(); });
+        load("watch.webp", function (img) { watch = img; go(); });
         load("run-01.webp", function (img) {
           run[0] = img;
           go();

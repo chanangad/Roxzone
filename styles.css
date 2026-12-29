@@ -3933,14 +3933,11 @@ font[style*="background-color"] {
     justify-self: center;
 }
 
-/* A deliberate dark tile, not a picture melting into the page. */
+/* The watch floats on the page, like the artwork of the sections below:
+   no tile behind it. The pictures carry their own transparency. */
 .race-card {
     position: relative;
     aspect-ratio: 1;
-    border-radius: 1.5rem;
-    overflow: hidden;
-    background: #05080d;
-    border: 1px solid rgba(255, 255, 255, 0.07);
 }
 
 .race-card img,
