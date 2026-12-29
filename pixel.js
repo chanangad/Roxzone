@@ -73,7 +73,9 @@
     en: { label: "Cookie choice", text: "We use cookies to measure our advertising and improve the site.",
           policy: "Privacy Policy", no: "Decline", yes: "Accept" },
     de: { label: "Cookie-Auswahl", text: "Wir verwenden Cookies, um unsere Werbung zu messen und die Website zu verbessern.",
-          policy: "Datenschutz", no: "Ablehnen", yes: "Akzeptieren" }
+          policy: "Datenschutz", no: "Ablehnen", yes: "Akzeptieren" },
+    fr: { label: "Choix des cookies", text: "Nous utilisons des cookies pour mesurer nos publicités et améliorer le site.",
+          policy: "Confidentialité", no: "Refuser", yes: "Accepter" }
   };
 
   function showBanner(mode) {

@@ -50,7 +50,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, "blog", "_src")
 SITE = "https://roxzone.app"
 STORE = "https://apps.garmin.com/apps/95ff2e3b-7417-4bcf-8ced-7e4b70113616"
-V = {"styles": "87", "blog": "15", "pixel": "4", "i18n": "9", "headroom": "2", "favicon": "2"}
+V = {"styles": "87", "blog": "15", "pixel": "5", "i18n": "9", "headroom": "2", "favicon": "2"}
 OG_IMAGE = SITE + "/og-v2.jpg"
 # The index filter shows these in this order, only the ones in use.
 CATEGORIES = ["Setup", "Race day", "Pacing", "Training", "Stations", "Compare", "Updates"]
@@ -85,6 +85,23 @@ LANGS = {
         "end_store": "Im Connect IQ Store laden", "end_plan": "Rennplan erstellen",
         "categories": {"Setup": "Einrichtung", "Race day": "Wettkampftag", "Pacing": "Pacing", "Compare": "Vergleich",
                        "Training": "Training", "Stations": "Stationen", "Updates": "Neuigkeiten"},
+    },
+    "fr": {
+        "locale": "fr_FR",
+        "months": ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre",
+                   "novembre", "décembre"],
+        "menu": "Menu", "guide": "Guide", "blog": "Blog", "home": "Accueil",
+        "badge": "Disponible sur le Connect IQ Store", "switch": "Boutique ou compte", "my": "Mon",
+        "f_guide": "Guide d'utilisation", "f_featured": "Être mis en avant", "f_privacy": "Confidentialité",
+        "f_refund": "Remboursement", "f_support": "Assistance",
+        "legal": "ROXZONE est un outil d'entraînement indépendant, sans lien avec HYROX ni approbation de sa part.",
+        "rights": "Tous droits réservés.", "min": "min de lecture", "updated": "Mis à jour le",
+        "faq": "Questions fréquentes", "next": "À lire ensuite", "end_eyebrow": "ROXZONE pour Garmin",
+        "end_title": "Courez votre prochain HYROX avec un plan",
+        "end_text": "Choisissez votre catégorie et partez. Chaque run et chaque station a son nom, la Roxzone est chronométrée, et votre objectif devient un temps cible pour chaque segment. Votre avance ou votre retard reste affiché à votre poignet pendant toute la course. Un seul achat, sans abonnement.",
+        "end_store": "Télécharger sur Connect IQ", "end_plan": "Créer votre plan de course",
+        "categories": {"Setup": "Réglages", "Race day": "Jour de course", "Pacing": "Allure", "Compare": "Comparatif",
+                       "Training": "Entraînement", "Stations": "Stations", "Updates": "Nouveautés"},
     },
 }
 
@@ -174,7 +191,8 @@ def read_post(folder, name, lang):
 def nice_date(iso, lang="en"):
     d = datetime.date.fromisoformat(iso)
     if LANGS[lang]["months"]:
-        return "%d. %s %d" % (d.day, LANGS[lang]["months"][d.month - 1], d.year)
+        day = "%d." % d.day if lang == "de" else "1er" if lang == "fr" and d.day == 1 else str(d.day)
+        return "%s %s %d" % (day, LANGS[lang]["months"][d.month - 1], d.year)
     return "%d %s %d" % (d.day, d.strftime("%B"), d.year)
 
 
