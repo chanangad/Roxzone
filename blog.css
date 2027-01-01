@@ -717,6 +717,72 @@
     color: var(--ink);
 }
 
+/* One other Chan Digital app, last on the page. The picture is on black, so
+   the card is black too and the watch has no visible edge. */
+.post-more {
+    display: flex;
+    align-items: stretch;
+    margin: 3rem 0 0;
+    border: 1px solid var(--outline);
+    border-radius: 1.3rem;
+    overflow: hidden;
+    background: #000;
+    color: var(--ink);
+    text-decoration: none;
+    transition: border-color 160ms ease;
+}
+
+.post-more:hover,
+.post-more:focus-visible { border-color: var(--secondary); }
+
+.post-more__img {
+    flex: 0 0 auto;
+    align-self: center;
+    width: 210px;
+    height: 210px;
+    object-fit: cover;
+}
+
+.post-more__body {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.35rem;
+    min-width: 0;
+    padding: 1.4rem 1.7rem;
+}
+
+.post-more__eyebrow {
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+.post-more__name {
+    font-size: 1.45rem;
+    font-weight: 900;
+    letter-spacing: -0.03em;
+}
+
+.post-more__text {
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+.post-more__cta {
+    margin-top: 0.3rem;
+    font-weight: 700;
+    color: var(--secondary);
+}
+
+@media (max-width: 560px) {
+    .post-more { flex-direction: column; }
+    .post-more__img { width: 100%; height: auto; }
+    .post-more__body { padding: 1.2rem 1.3rem 1.4rem; }
+}
+
 /* ---- Home page strip ------------------------------------------------- */
 
 .home-blog {

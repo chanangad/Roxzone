@@ -50,7 +50,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, "blog", "_src")
 SITE = "https://roxzone.app"
 STORE = "https://apps.garmin.com/apps/95ff2e3b-7417-4bcf-8ced-7e4b70113616"
-V = {"styles": "87", "blog": "15", "pixel": "5", "i18n": "9", "headroom": "2", "favicon": "2"}
+V = {"styles": "87", "blog": "16", "pixel": "5", "i18n": "9", "headroom": "2", "favicon": "2"}
 OG_IMAGE = SITE + "/og-v2.jpg"
 # The index filter shows these in this order, only the ones in use.
 CATEGORIES = ["Setup", "Race day", "Pacing", "Training", "Stations", "Compare", "Updates"]
@@ -67,7 +67,10 @@ LANGS = {
         "rights": "All rights reserved.", "min": "min read", "updated": "Updated", "faq": "Common questions",
         "next": "Read next", "end_eyebrow": "ROXZONE for Garmin", "end_title": "Race your next HYROX with a plan",
         "end_text": "Choose your category and start. Every run and station named, the Roxzone timed, and your goal split into a target for every leg, with ahead or behind on your wrist the whole way. One-time purchase, no subscription.",
-        "end_store": "Get it on Connect IQ", "end_plan": "Build your race plan", "categories": {},
+        "end_store": "Get it on Connect IQ", "end_plan": "Build your race plan",
+        "more_eyebrow": "More from Chan Digital", "more_cta": "See Katana",
+        "more_text": "A Garmin watch face in digital, analog or hybrid style. You pick the data it shows and one of twelve colour themes.",
+        "categories": {},
     },
     "de": {
         "locale": "de_DE",
@@ -83,6 +86,8 @@ LANGS = {
         "end_title": "Dein nächstes HYROX mit Plan",
         "end_text": "Kategorie wählen und starten. Jeder Lauf und jede Station hat einen Namen, die Roxzone wird gestoppt, und aus deiner Zielzeit wird eine Vorgabe für jeden Abschnitt. Ob du vorn oder hinten liegst, siehst du die ganze Zeit am Handgelenk. Einmal kaufen, kein Abo.",
         "end_store": "Im Connect IQ Store laden", "end_plan": "Rennplan erstellen",
+        "more_eyebrow": "Auch von Chan Digital", "more_cta": "Katana ansehen",
+        "more_text": "Ein Watchface für Garmin: digital, analog oder hybrid. Du wählst, welche Daten es zeigt, und eines von zwölf Farbthemen.",
         "categories": {"Setup": "Einrichtung", "Race day": "Wettkampftag", "Pacing": "Pacing", "Compare": "Vergleich",
                        "Training": "Training", "Stations": "Stationen", "Updates": "Neuigkeiten"},
     },
@@ -100,6 +105,8 @@ LANGS = {
         "end_title": "Courez votre prochain HYROX avec un plan",
         "end_text": "Choisissez votre catégorie et partez. Chaque run et chaque station a son nom, la Roxzone est chronométrée, et votre objectif devient un temps cible pour chaque segment. Votre avance ou votre retard reste affiché à votre poignet pendant toute la course. Un seul achat, sans abonnement.",
         "end_store": "Télécharger sur Connect IQ", "end_plan": "Créer votre plan de course",
+        "more_eyebrow": "Également par Chan Digital", "more_cta": "Découvrir Katana",
+        "more_text": "Un cadran pour Garmin, numérique, analogique ou hybride. Vous choisissez les données affichées et l'un des douze thèmes de couleurs.",
         "categories": {"Setup": "Réglages", "Race day": "Jour de course", "Pacing": "Allure", "Compare": "Comparatif",
                        "Training": "Entraînement", "Stations": "Stations", "Updates": "Nouveautés"},
     },
@@ -357,6 +364,22 @@ def closing(p, r, lang="en"):
 """.format(store=STORE, links=links, **LANGS[lang])
 
 
+def more(r, lang="en"):
+    """The last thing on every post: one other Chan Digital app. Katana is free
+    while in beta; its price is left out because these pages would outlive it."""
+    return """
+      <a class="post-more" href="https://chandigital.in/katana/" target="_blank" rel="noopener">
+        <img class="post-more__img" src="{r}assets/fleet/katana.webp" width="480" height="480" loading="lazy" decoding="async" alt="">
+        <span class="post-more__body">
+          <span class="post-more__eyebrow">{more_eyebrow}</span>
+          <span class="post-more__name notranslate" translate="no">Katana</span>
+          <span class="post-more__text">{more_text}</span>
+          <span class="post-more__cta">{more_cta}<span aria-hidden="true"> &rarr;</span></span>
+        </span>
+      </a>
+""".format(r=r, **LANGS[lang])
+
+
 def plain(text):
     """Shorthand out, for places that take plain text (structured data)."""
     return re.sub(r"\{\{\*?([^{}]+?)\}\}", r"\1", text)
@@ -443,10 +466,10 @@ def post_page(p, posts):
       <div class="post__body">
 {body}
 {faq}      </div>
-{closing}{read_next}    </article>
+{closing}{read_next}{more}    </article>
   </main>
 """.format(title=esc(p["title"]), hero=hero, cat=esc(p["category"]), date=p["date"], nice=nice_date(p["date"], lang), updated=updated,
-           min=words["min"], mins=p["minutes"], body=p["body"], faq=faq_section(p), closing=closing(p, r, lang), read_next=read_next)
+           min=words["min"], mins=p["minutes"], body=p["body"], faq=faq_section(p), closing=closing(p, r, lang), read_next=read_next, more=more(r, lang))
             + footer(r, lang))
 
 
